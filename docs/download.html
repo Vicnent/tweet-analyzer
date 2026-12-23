@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Fréquence · Download</title>
 <style>
 *{box-sizing:border-box}
@@ -44,7 +44,25 @@ document.title = 'Fréquence · ' + labels[lang][0];
   document.getElementById(id).textContent = labels[lang][i];
 });
 document.getElementById('open').href = './?lang=' + lang;
-document.getElementById('download').click();
+// Fetch the public application only, keeping the regular link as a fallback.
+const button = document.getElementById('download');
+let manual = false;
+button.addEventListener('click', () => { manual = true; });
+async function prepareDownload() {
+  try {
+    const response = await fetch('./index.html', { credentials: 'omit', redirect: 'error' });
+    if (!response.ok) return;
+    const bytes = await response.arrayBuffer();
+    const prefix = new TextDecoder().decode(bytes.slice(0, 2048));
+    if (!prefix.includes('<!doctype html>') || !prefix.includes('Fréquence')) return;
+    const blob = new Blob([bytes], {type:'text/html;charset=utf-8'});
+    button.href = URL.createObjectURL(blob);
+    if (!manual) button.click();
+  } catch {
+    // When the page is opened as a local file the relative link still works.
+  }
+}
+prepareDownload();
 </script>
 </body>
 </html>
