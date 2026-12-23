@@ -6,15 +6,15 @@
 
 Fréquence 把你的 Twitter / X 存档绘成一张发推时间图。点选某一分钟，就能重读历年来在这个时刻发过的推文。也可以翻到发推最多的那一周，看看当时发生了什么。
 
-[**体验演示版**](https://vicnent.github.io/frequence/?lang=zh&demo=1) · [打开分析工具](https://vicnent.github.io/frequence/?lang=zh) · [下载独立 HTML 文件](docs/index.html)
+[**体验演示版**](https://vicnent.github.io/tweet-analyzer/?lang=zh&demo=1) · [打开分析工具](https://vicnent.github.io/tweet-analyzer/?lang=zh) · [下载离线 HTML 文件](https://vicnent.github.io/tweet-analyzer/download.html?lang=zh)
 
-[![模拟数据。每行代表一小时，每列代表一分钟。全天 1,440 分钟中，有 1,157 个时刻出现过推文。](assets/minutes.svg)](https://vicnent.github.io/frequence/?lang=zh&demo=1)
+[![模拟数据。每行代表一小时，每列代表一分钟。全天 1,440 分钟中，有 1,157 个时刻出现过推文。](assets/minutes.svg)](https://vicnent.github.io/tweet-analyzer/?lang=zh&demo=1)
 
 *演示使用 20,251 条虚构推文，覆盖一天中 1,157 个不同的时刻。凌晨 5 点 17 分这一格是空的。*
 
 ## 分析自己的存档
 
-1. 在线打开分析工具。如需离线使用，请在 [index.html](docs/index.html) 页面点击 **Download raw file**，再用较新的桌面浏览器打开下载的文件。
+1. 在线打开分析工具，或[下载 Frequence.html](https://vicnent.github.io/tweet-analyzer/download.html?lang=zh)，再用较新的桌面浏览器打开。如果下载没有自动开始，请点击页面上的下载按钮。也可以[下载项目 ZIP 文件](https://github.com/Vicnent/tweet-analyzer/archive/refs/heads/main.zip)，解压后打开 `docs/index.html`。
 2. 选择 X 导出的 ZIP 文件。如果已经解压，可以选择 `data` 文件夹，也可以同时选中 `tweets.js` 和所有 `tweets-part*.js` 分卷。
 3. 默认时区为巴黎。你可以切换至北京时间、UTC 或设备所在时区。打开**时分分布**，点击方格查看数量，再点**查看推文**即可阅读原文。
 

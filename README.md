@@ -6,15 +6,15 @@
 
 Fréquence turns your Twitter / X archive into a map of your posting habits. Pick a minute to read what you wrote, or click your busiest week to find out what was happening.
 
-[**Try the demo**](https://vicnent.github.io/frequence/?lang=en&demo=1) · [Open the dashboard](https://vicnent.github.io/frequence/?lang=en) · [Standalone HTML file](docs/index.html)
+[**Try the demo**](https://vicnent.github.io/tweet-analyzer/?lang=en&demo=1) · [Open the dashboard](https://vicnent.github.io/tweet-analyzer/?lang=en) · [Download the offline HTML](https://vicnent.github.io/tweet-analyzer/download.html?lang=en)
 
-[![Sample data. Each row represents an hour, each column a minute. 1,157 out of 1,440 minutes contain a tweet.](assets/minutes.svg)](https://vicnent.github.io/frequence/?lang=en&demo=1)
+[![Sample data. Each row represents an hour, each column a minute. 1,157 out of 1,440 minutes contain a tweet.](assets/minutes.svg)](https://vicnent.github.io/tweet-analyzer/?lang=en&demo=1)
 
 *The demo contains 20,251 fictional tweets. Its archive covers 1,157 distinct minutes of the day. At 05:17, the count is zero.*
 
 ## Use your own archive
 
-1. Open the dashboard, or download [index.html](docs/index.html) with the **Download raw file** button and open it offline in a recent desktop browser.
+1. Open the dashboard online, or [download Frequence.html](https://vicnent.github.io/tweet-analyzer/download.html?lang=en) and open it in a recent desktop browser. If the download doesn’t start automatically, click the download button. You can also [download the repository ZIP](https://github.com/Vicnent/tweet-analyzer/archive/refs/heads/main.zip) and open `docs/index.html` after extracting it.
 2. Select your X archive ZIP. You can also unzip it and select the `data` folder, or choose `tweets.js` together with every `tweets-part*.js` file.
 3. Check the time zone, set to Paris by default. In **Hours & minutes**, pick a cell to see the count. Select **Read tweets** to open its entries.
 

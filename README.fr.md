@@ -6,15 +6,15 @@
 
 Fréquence transforme ton archive Twitter / X en une carte de tes habitudes. Clique sur une minute pour retrouver ce que tu écrivais à cette heure-là, ou sur ta semaine record pour te rappeler ce qui se passait.
 
-[**Essayer la démo**](https://vicnent.github.io/frequence/?lang=fr&demo=1) · [Ouvrir le tableau de bord](https://vicnent.github.io/frequence/?lang=fr) · [Fichier HTML autonome](docs/index.html)
+[**Essayer la démo**](https://vicnent.github.io/tweet-analyzer/?lang=fr&demo=1) · [Ouvrir le tableau de bord](https://vicnent.github.io/tweet-analyzer/?lang=fr) · [Télécharger le HTML hors ligne](https://vicnent.github.io/tweet-analyzer/download.html?lang=fr)
 
-[![Données fictives, une ligne par heure et une colonne par minute. 1 157 minutes sur 1 440 comptent au moins un tweet.](assets/minutes.svg)](https://vicnent.github.io/frequence/?lang=fr&demo=1)
+[![Données fictives, une ligne par heure et une colonne par minute. 1 157 minutes sur 1 440 comptent au moins un tweet.](assets/minutes.svg)](https://vicnent.github.io/tweet-analyzer/?lang=fr&demo=1)
 
 *Les 20 251 tweets fictifs de la démo couvrent 1 157 minutes distinctes de la journée. La case de 05 h 17 est vide.*
 
 ## Explorer ton archive
 
-1. Ouvre le tableau de bord en ligne. Pour travailler hors ligne, télécharge [index.html](docs/index.html) avec le bouton **Download raw file**, puis ouvre-le dans un navigateur récent sur ordinateur.
+1. Ouvre le tableau de bord en ligne ou [télécharge Frequence.html](https://vicnent.github.io/tweet-analyzer/download.html?lang=fr) et ouvre-le dans un navigateur récent sur ordinateur. Si le téléchargement ne démarre pas, clique sur le bouton de la page. Tu peux aussi [télécharger le ZIP du projet](https://github.com/Vicnent/tweet-analyzer/archive/refs/heads/main.zip), le décompresser, puis ouvrir `docs/index.html`.
 2. Choisis le ZIP de X. Si tu as déjà décompressé l’archive, sélectionne le dossier `data` ou le fichier `tweets.js` avec toutes les parties `tweets-part*.js`.
 3. Vérifie le fuseau horaire. Paris est sélectionné par défaut. Dans **Heures et minutes**, clique sur une case puis sur **Relire** pour retrouver les tweets de cette minute.
 

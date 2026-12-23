@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Fréquence · Download</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;min-height:100vh;place-items:center;padding:18px;background:#fafaf7;color:#1d2527;font:16px/1.5 system-ui,sans-serif}
+main{width:min(100%,560px);padding:clamp(22px,6vw,48px);background:white;border:1px solid #dfe3dd;border-radius:20px}
+header{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:700;letter-spacing:-.7px}
+h1{font-size:clamp(28px,5vw,36px);line-height:1.12;letter-spacing:-.035em;margin:28px 0 16px}
+p{color:#495755}
+a{color:#a5360e;text-underline-offset:3px}
+#download{background:#1d2527;color:white;display:inline-block;text-decoration:none;padding:13px 18px;font-weight:600;border-radius:10px;margin:6px 0 16px}
+#download:hover{background:#384647}
+footer{padding-top:18px;margin-top:12px;border-top:1px solid #dfe3dd;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header><svg aria-hidden="true" width="32" height="32" viewBox="0 0 36 36" fill="currentColor"><circle cx="7" cy="12" r="5"/><circle cx="7" cy="27" r="3"/><circle cx="25" cy="27" r="5"/><circle cx="25" cy="10" r="8" fill="#ed5523"/></svg>Fréquence</header>
+<h1 id="heading">Use Fréquence offline</h1>
+<p id="info">Open Frequence.html in your browser. Your archive stays on your device.</p>
+<a id="download" href="./index.html" download="Frequence.html">Download Frequence.html ↓</a>
+<p id="fallback">If the download doesn’t start, use the button above.</p>
+<footer><a id="open" href="./">Open the dashboard online ↗</a></footer>
+</main>
+<script>
+const labels = {
+  en: ['Use Fréquence offline', 'Open Frequence.html in your browser. Your archive stays on your device.', 'Download Frequence.html ↓', 'If the download doesn’t start, use the button above.', 'Open the dashboard online ↗'],
+  fr: ['Utiliser Fréquence hors ligne', 'Ouvre Frequence.html dans ton navigateur. Ton archive reste sur ton appareil.', 'Télécharger Frequence.html ↓', 'Si le téléchargement ne démarre pas, utilise le bouton ci-dessus.', 'Ouvrir le tableau de bord en ligne ↗'],
+  zh: ['离线使用 Fréquence', '请用浏览器打开 Frequence.html。你的存档只在本机处理。', '下载 Frequence.html ↓', '如果下载没有自动开始，请点击上方按钮。', '在线打开分析工具 ↗']
+};
+const preferred = new URLSearchParams(location.search).get('lang') || navigator.language;
+const key = preferred.toLowerCase().split('-')[0];
+const lang = Object.hasOwn(labels, key) ? key : 'en';
+document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+document.title = 'Fréquence · ' + labels[lang][0];
+['heading','info','download','fallback','open'].forEach((id, i) => {
+  document.getElementById(id).textContent = labels[lang][i];
+});
+document.getElementById('open').href = './?lang=' + lang;
+document.getElementById('download').click();
+</script>
+</body>
+</html>
