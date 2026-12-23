@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Have you tweeted at every minute of the day? Explore your Twitter / X archive offline with Fréquence.">
+<meta name="referrer" content="no-referrer">
+<title>Fréquence · Mon archive Twitter</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%231c252a'/%3E%3Ccircle cx='10' cy='12' r='4' fill='%23ff7848'/%3E%3Ccircle cx='22' cy='10' r='6' fill='%23ff7848'/%3E%3Ccircle cx='10' cy='23' r='2' fill='%23ff7848'/%3E%3Ccircle cx='22' cy='23' r='4' fill='%23ff7848'/%3E%3C/svg%3E">
+<style>:root{--ink:#1d2527;--muted:#61706f;--sub:#465353;--line:#dfe3dd;--paper:#fafaf7;--card:#fff;--faint:#f1f3ef;--accent:#e95520;--deep:#ad370c;--peach:#ffede4;--sea:#20746b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}.wrap{max-width:1340px;width:92%;margin:auto}header{border-bottom:1px solid var(--line);background:#fff}header .row{min-height:77px;gap:22px}
+.row,.secure,.brand,.over,.homefoot,.filters,.query,.panelhead,.legend,.dhead,nav,.split,.flex{display:flex;align-items:center;gap:12px}.wrapline,.legend,.panelhead,.homefoot{flex-wrap:wrap}.grow{flex:1}
+.brand{font-size:24px;letter-spacing:-1.1px;font-weight:720;gap:10px}.brandnote{font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:22px}
+.secure{font-size:13px;color:var(--muted);gap:6px}
+button,input,select{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}button{border:none;background:none;padding:0;line-height:1.28}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #347aab;outline-offset:3px}input,select,.bordered,.primary,.query{border:1px solid #d5dad4;border-radius:9px;padding:10px 14px;font-size:14px;background:white;min-height:41px}select{padding:9px 28px 9px 12px}
+.plain,.textlink,.bordered,.primary{font-weight:560;font-size:14px}.plain:hover,.textlink:hover{color:var(--deep);text-decoration:underline;text-underline-offset:3px}.bordered:hover,.query:focus-within,select:hover{border-color:#879592}.primary{background:var(--ink);color:#fff;border-color:var(--ink)}.primary:hover{background:#374449}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:640;line-height:1.12}h2{font-size:22px;letter-spacing:-.7px}h3{font-size:17px;letter-spacing:-.28px}.muted,.note,figcaption,.homefoot,small{color:var(--muted);font-size:13px}.note{margin:7px 0 0;line-height:1.55}.over{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:650;color:var(--sub);gap:9px}.over i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.intro{display:grid;grid-template-columns:1fr 1.05fr;gap:4%;align-items:center;min-height:min(755px,calc(100vh - 155px));padding:56px 1.6% 52px}
+.lead h1{font-size:clamp(54px,5.75vw,85px);letter-spacing:-.062em;line-height:1.025;margin:23px 0}
+.lead h1 span,.textlink span{color:var(--accent)}.lead>p{font-size:clamp(17px,1.4vw,20px);color:var(--sub);max-width:460px;letter-spacing:-.25px}
+.drop{margin-top:32px;background:#fff;border:1.5px dashed #aab8b4;border-radius:15px;padding:24px;max-width:485px}.drag .drop{border-color:var(--accent);background:var(--peach)}.drop svg{color:var(--accent)}.drop strong{font-size:18px;font-weight:620;letter-spacing:-.4px}.drop p{margin:8px 0 19px;font-size:14px}.drop .primary,.drop .bordered{padding:12px 17px}.drop .row{gap:10px}.textlink{margin:22px 0 0;display:inline-flex;align-items:center;gap:9px}.textlink span{font-size:18px}code{font: .97em var(--mono);overflow-wrap:anywhere}#clock svg{width:100%;display:block;max-height:590px}figure{text-align:center}figcaption{margin-top:7px}
+.homefoot{justify-content:space-between;border-top:1px solid var(--line);padding:22px 0 28px}.homefoot .plain{font-size:13px}
+.notice{padding:11px 16px;margin:17px 0 -7px;background:var(--peach);color:#923308;border-radius:11px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;justify-content:space-between}
+.introline{padding:30px 0 22px}.introline h1{font-size:clamp(36px,4.7vw,61px);letter-spacing:-.059em;margin-top:8px;line-height:1}.introline h1 small{font-size:.55em;font-weight:540;letter-spacing:-.04em}.introline .over{letter-spacing:.8px;font-size:12px}
+.filters{gap:9px;flex-wrap:wrap}.query{flex:1;min-width:185px;gap:9px;padding:0 12px;color:var(--muted)}.query input{padding:8px 0;min-height:39px;border:0;outline:none;width:100%;color:var(--ink)}.filters .plain{padding:10px;color:var(--muted)}
+nav{gap:30px;overflow-x:auto;border-bottom:1px solid var(--line);margin:18px 0 21px;scrollbar-width:thin}nav button{white-space:nowrap;font-weight:550;padding:14px 0;font-size:15px;border-bottom:3px solid transparent;color:var(--muted)}nav button.on,nav button:hover{color:var(--ink)}nav .on{border-color:var(--accent)}#content{padding-bottom:32px;min-height:400px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:23px;min-width:0}.card{display:flex;flex-direction:column;text-align:left;gap:9px;padding:20px;align-items:stretch;line-height:1.36;overflow-wrap:anywhere}
+.card .k{font-size:14px;font-weight:520;color:var(--sub);display:flex;align-items:center;gap:5px}.k svg{margin-left:auto;color:var(--accent)}.card b{font-size:clamp(26px,2.4vw,35px);line-height:1.1;letter-spacing:-.052em;font-weight:640}.card b small{font-size:14px;letter-spacing:0;font-weight:480}
+.card small{line-height:1.4}.card:hover:is(button),.entry:hover:is(button),.listitem:hover{border-color:#e6aa93;background:#fffaf6}
+#content> *+*,.stack>*+*,.spaced{margin-top:17px}.panelhead,.split{justify-content:space-between}.panelhead{margin-bottom:20px}.mainchart .panelhead{margin-bottom:16px}.segment{display:inline-flex;gap:3px;background:var(--faint);border-radius:10px;padding:4px;max-width:100%;flex-wrap:wrap}.segment button{color:var(--sub);padding:7px 13px;border-radius:7px;font-size:13px;font-weight:540}.segment button:hover{color:var(--ink)}.segment button.on{background:white;color:var(--ink);box-shadow:0 1px 4px #1926241d}
+.scroll{overflow:auto;scrollbar-width:thin}.matrix{display:grid;align-items:center;gap:0;text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.matrix .head{padding-bottom:11px;white-space:nowrap;font-size:12px}.matrix .side{color:var(--sub);font-weight:540;text-align:left;font-size:13px}.matrix .side.end{text-align:right;font-size:12px}.matrix .side:hover:is(button){color:var(--deep);text-decoration:underline}.cell{display:grid;place-items:center;position:relative;width:100%;height:100%;min-width:0}.cell i,.legend i{display:inline-block;background:var(--bg);height:var(--s);width:var(--s);border-radius:50%;max-width:98%;pointer-events:none}
+.cell:hover,.cell:focus-visible{border-radius:5px;outline:1.5px solid var(--ink);outline-offset:-1px;z-index:1}.soft{color:#8e9994!important}
+.legend{font-size:12px;color:var(--muted);gap:8px;padding-top:16px;margin-top:13px;border-top:1px solid var(--line)}.legend .grow{min-width:12px}.legend i.sq{border-radius:3px;width:13px;height:13px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:white;padding:8px 11px;font-size:13px;z-index:200;max-width:min(330px,90vw);border-radius:7px;box-shadow:0 4px 12px #1722231a}
+#tip[hidden]{display:none}.bars{height:185px;display:grid;grid-template-columns:repeat(24,1fr);gap:5px;min-width:610px;padding-top:10px;background:repeating-linear-gradient(0deg,transparent 0,transparent 37px,#eff2ef 37px,#eff2ef 38px);background-position:0 -25px}.bars button{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:9px;font-size:12px;color:var(--muted)}.bars i{background:var(--ink);width:82%;max-width:41px;border-radius:4px 4px 0 0;min-height:1px}.bars button:hover i,.bars .hot i{background:var(--accent)}
+.heat .cell i{width:calc(100% - 3px);height:calc(100% - 3px);border-radius:4px}.heat.mins .cell i{border-radius:2px;width:calc(100% - 2px);height:calc(100% - 2px)}
+.heat .cell.marked{outline:2px solid #101e21;outline-offset:-1px;z-index:2;border-radius:3px}
+.listitem{display:flex;align-items:center;position:relative;border-radius:5px;justify-content:space-between;gap:12px;text-align:left;width:100%;font-size:14px;padding:10px 8px;line-height:1.4}.listitem::before{content:'';position:absolute;inset:2px auto 2px 0;background:var(--peach);border-radius:5px;width:var(--w);opacity:.85}.listitem>*{position:relative;overflow-wrap:anywhere}.listitem strong{font-weight:610;flex-shrink:0}.listitem:hover::before{background:#ffcfb9}
+.rowline{padding:14px 0;border-bottom:1px solid var(--line)}.rowline:last-child{border:0}.badge{display:inline-block;border:1px solid var(--line);padding:4px 8px;line-height:1.1;color:var(--sub);border-radius:6px;font-size:12px;background:var(--paper)}.entries{display:grid;gap:0}.entry{display:block;width:100%;text-align:left;padding:17px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.entry p{margin:11px 0 13px;font-size:16px;line-height:1.56;white-space:pre-wrap;overflow-wrap:anywhere}.entry a{font-size:13px;color:var(--sea);font-weight:570;text-decoration:none}.entry a:hover{text-decoration:underline}.entry .value{display:flex;gap:16px;font-size:13px;color:var(--sub);align-items:center;flex-wrap:wrap}.entry .value span{display:inline-flex;align-items:center;gap:5px}.accent,.value svg{color:var(--accent)}.entry .muted{font-size:13px}
+.empty{text-align:center;padding:56px 22px}.empty p{margin:10px 0 16px}.pillbox{display:flex;flex-wrap:wrap;gap:6px;max-height:240px;overflow:auto;padding:5px 1px}.pillbox button{font:13px var(--mono);padding:7px;border-radius:5px;background:var(--faint)}.pillbox button:hover{background:var(--peach)}summary{cursor:pointer;font-weight:560;margin:14px 0 6px}
+table{width:100%;font-size:14px;white-space:nowrap;border-collapse:collapse;text-align:right}th{font-size:12px;color:var(--muted);font-weight:550}td,th{padding:12px 11px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:1px}tr:last-child td{border-bottom:0}td button:hover{color:var(--deep)}.ratio{display:flex;gap:2px;border-radius:5px;overflow:hidden;height:13px;min-width:120px}.ratio>*{background:var(--ink)}.ratio>*:nth-child(2){background:#ef7447}.ratio>*:nth-child(3){background:#a7c7c1}
+dialog{border:none;color:var(--ink);width:min(720px,94vw);max-height:90vh;padding:0;border-radius:17px;box-shadow:0 20px 70px #0002}dialog::backdrop{background:#17262370;backdrop-filter:blur(3px)}.dhead{justify-content:space-between;padding:18px 25px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:3;gap:20px}.dhead h2{overflow-wrap:anywhere}.close{font-size:24px;width:35px;height:35px;border-radius:50%;background:var(--faint);flex-shrink:0}#dbody{padding:22px 25px}#dbody p{margin-bottom:13px}#dbody h3{margin:20px 0 9px}#dbody h3:first-child{margin-top:0}#dbody .exportitem{display:block;text-align:left;width:100%;padding:16px 0;border-top:1px solid var(--line);font-size:16px;font-weight:600}#dbody .exportitem:hover{color:var(--deep)}.exportitem small{font-weight:400;display:block;margin:6px 0 0}#loading{text-align:center;padding:41px 24px;width:min(480px,95vw)}#loading p{margin:13px 0 20px}.spinner{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--accent);animation:spin 1s linear infinite;border-radius:50%;margin:0 auto 20px}@keyframes spin{to{transform:rotate(360deg)}}body:has(dialog[open]){overflow:hidden}
+@media(max-width:1050px){.intro{padding-inline:0;gap:2%;grid-template-columns:1.04fr 1fr}.grid{gap:12px}.card{padding:16px}.filters .query{flex-basis:100%}header .row{gap:15px}.panel{padding:20px}.drop{padding:19px}}
+@media(max-width:850px){.intro{grid-template-columns:1fr;gap:36px;padding:45px 0}.lead,.intro figure{max-width:530px;width:100%;margin:auto}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.brandnote{display:none}.grid:not(.four){grid-template-columns:1fr}.panel{padding:17px}nav{gap:22px}.lead h1{font-size:clamp(47px,9vw,70px)}.introline .row{gap:7px}.homefoot{gap:8px}.card b{font-size:27px}.introline{padding-top:23px}.muted{font-size:13px}}
+@media(max-width:610px){header .row{min-height:64px;gap:9px}.brand{font-size:20px;gap:6px}.brand svg{width:26px}.secure{display:none}header .plain{font-size:13px}header .bordered{font-size:12px;padding:7px 9px;min-height:35px}.lead>p{font-size:17px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:7px}.query{grid-column:span 2}.filters>*{font-size:13px;min-width:0}.filters .plain{grid-column:span 2;padding:3px}nav{margin:8px 0 15px;gap:18px}nav button{font-size:14px}.introline .over{font-size:11px}.introline h1{font-size:43px}.grid{gap:9px}.card{padding:14px;gap:7px}.card .k{font-size:13px}.card b{font-size:25px}.card small{font-size:12px}.k svg{display:none}.panel{padding:15px}h2{font-size:20px}.legend .grow{min-width:100%}.segment button{padding:7px 10px}.drop{padding:18px}.drop .primary,.drop .bordered{padding:12px;font-size:13px}.drop p{font-size:13px}.homefoot{padding:15px 0}.dhead,#dbody{padding:16px}.lead h1{margin-top:17px}.row.wrapline{gap:9px}.drop .row.wrapline button{flex-grow:1}.introline .row{width:100%;justify-content:space-between}.panelhead{gap:11px}.panelhead h2{line-height:1.22}.homefoot span{max-width:95%}}
+@media(max-width:380px){header .row{gap:6px}header .bordered{max-width:100px}.card{padding:11px}.card b{font-size:23px}.brand{font-size:18px}.lead h1{font-size:41px}}
+@media print{body{background:white}header button,nav,.filters,button.primary,button.bordered,.homefoot,.segment,.notice button,.secure,#tip{display:none!important}.wrap{width:100%}.card,.panel,.entry{break-inside:avoid}.scroll{overflow:visible}.matrix{min-width:0!important}.grid.four{grid-template-columns:repeat(4,1fr)}.panel,.card{padding:12px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.matrix.mins .head{padding:0 0 2px;line-height:1;font-size:11px}
+.matrix .head{line-height:1.1}
+#probe{min-width:min(100%,260px)}
+#probe .row{min-height:45px}
+#probe .note{font-size:12px}
+.mins .cell.marked i{box-shadow:inset 0 0 0 1px #fff}
+@media(min-width:851px){.mainchart .matrix{padding-top:2px}}
+#language{font-size:13px;font-weight:550;min-height:36px;padding:7px 10px;max-width:145px}
+html[lang=zh-CN] .lead h1{font-size:clamp(44px,5vw,73px);letter-spacing:-.03em;line-height:1.22}
+html[lang=zh-CN] .introline h1 small,html[lang=zh-CN] h2{letter-spacing:0}
+html[lang=zh-CN] .lead p,html[lang=zh-CN] .note{line-height:1.65}
+@media(max-width:970px){.brandnote{display:none}.secure{display:none}}
+@media(max-width:610px){header .row{flex-wrap:wrap;padding:10px 0}#language{max-width:100px;padding:5px 6px}.lead h1{font-size:clamp(39px,10.6vw,57px)}html[lang=zh-CN] .lead h1{font-size:clamp(34px,9vw,54px)}.introline h1 small{font-size:.46em}}
+@media print{#language{display:none}}
+</style>
+</head>
+<body>
+<noscript>Active JavaScript pour ouvrir Fréquence. Enable JavaScript to run Fréquence. 请启用 JavaScript。</noscript>
+<header><div class="wrap row">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="12" r="5"/><circle cx="7" cy="27" r="3"/><circle cx="25" cy="27" r="5"/></g><circle cx="25" cy="10" r="8" fill="#ed5523"/></svg>Fréquence</div>
+<span class="brandnote">Archive Twitter</span><div class="grow"></div>
+<span class="secure"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg><span id="localText">Calcul local</span></span>
+<select id="language" aria-label="Langue / Language / 语言"><option value="fr">Français</option><option value="en">English</option><option value="zh">简体中文</option></select>
+<button id="how" class="plain">Méthode</button>
+<button id="change" class="bordered" hidden>Changer d’archive</button>
+</div></header>
+<main class="wrap">
+<section id="home">
+<div class="intro">
+<div class="lead">
+<div class="over"><i></i><span id="eyebrow">Ton historique Twitter</span></div>
+<h1>À quelle heure<br>tweetes-tu<span> ?</span></h1>
+<p>Explore tes habitudes minute par minute et retrouve les tweets qui ont marqué tes journées record.</p>
+<div class="drop" id="drop">
+<div class="row"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 19V5Q3 3 5 3H9L12 6H19Q21 6 21 8V19Q21 21 19 21H5Q3 21 3 19Z"/><path d="M12 17V10M8.5 13.5L12 10L15.5 13.5"/></svg><strong>Dépose ton archive ici</strong></div>
+<p class="muted">Dossier <code>data</code>, archive ZIP ou fichiers <code>tweets*.js</code></p>
+<div class="row wrapline"><button class="primary" data-act="folder">Choisir le dossier</button><button class="bordered" data-act="files">Ouvrir des fichiers</button></div>
+</div>
+<button id="demo" class="textlink">Explorer avec des données fictives <span>↗</span></button>
+</div>
+<figure><div id="clock"></div><figcaption>Illustration · Un point par minute de la journée</figcaption></figure>
+</div>
+<div class="homefoot"><span>Les calculs restent dans cet onglet. Seuls les fichiers de tweets sont analysés.</span><button class="plain" data-act="help">Où sont mes tweets ?</button></div>
+</section>
+<section id="app" hidden>
+<div id="demoBar" class="notice" hidden><span id="demoText">Cette démo utilise des tweets fictifs.</span><button class="plain" data-act="folder">Charger mes tweets ↗</button></div>
+<div id="warnBar" class="notice" hidden></div>
+<div class="row introline wrapline"><div><div class="over" id="label"></div><h1 id="total"></h1></div><div class="grow"></div><div class="row wrapline"><button class="bordered" data-act="audit" id="audit">Import</button><button id="export" class="primary">Exporter ↓</button></div></div>
+<div class="filters">
+<label class="query"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input autocomplete="off" spellcheck="false" id="query" type="search" aria-label="Rechercher dans les tweets" placeholder="Mot, hashtag, @compte…"></label>
+<select id="type" aria-label="Type de publication"><option value="all">Tous les tweets</option><option value="author">Écrits par moi</option><option value="post">Hors réponses et RT</option><option value="reply">Réponses</option><option value="rt">Retweets effectués</option><option value="media">Écrits avec média</option><option value="link">Écrits avec lien</option></select>
+<select id="year" aria-label="Année"></select>
+<button class="bordered" id="period">Dates</button>
+<select id="zone" aria-label="Fuseau horaire"><option value="Europe/Paris">Paris</option><option value="UTC">UTC</option></select>
+<button id="clear" class="plain" title="Effacer les filtres">Effacer</button>
+</div>
+<nav id="tabs"></nav>
+<div id="content"></div>
+<div class="homefoot"><span id="footnote"></span><button class="plain" data-act="how">Comprendre les calculs</button></div>
+</section>
+</main>
+<input type="file" id="folder" multiple webkitdirectory hidden><input type="file" id="files" multiple accept=".js,.json,.zip" hidden>
+<dialog id="modal"><div class="row dhead"><h2 id="dtitle"></h2><button id="close" class="close" aria-label="Fermer">×</button></div><div id="dbody"></div></dialog>
+<dialog id="loading"><div class="spinner"></div><h2 id="progress">Lecture de l’archive…</h2><p class="muted">Tes fichiers restent sur cet appareil.</p><button class="bordered" id="cancel">Annuler</button></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+// Les indices de jour commencent à lundi. Le champ minute couvre toute la journée.
+function annotate(rows, zone = 'Europe/Paris') {
+  const hourMs = 3600000, dayMs = 86400000;
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: zone, calendar: 'gregory', numberingSystem: 'latn',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+  // À Paris depuis les débuts de Twitter, le décalage change à l'heure UTC ronde.
+  // Pour les autres fuseaux, on vérifie le décalage à chaque nouvelle minute.
+  const keyMs = zone === 'Europe/Paris' || zone === 'UTC' ? hourMs : 60000;
+  let bucket, offset = 0, dateIndex, day, month, year, week, dow;
+  for (const row of rows) {
+    const key = Math.floor(row.t / keyMs);
+    if (zone !== 'UTC' && key !== bucket) {
+      bucket = key;
+      const instant = bucket * keyMs, fields = {};
+      for (const part of formatter.formatToParts(instant)) {
+        if (part.type !== 'literal') fields[part.type] = Number(part.value);
+      }
+      offset = Date.UTC(fields.year, fields.month - 1, fields.day, fields.hour % 24, fields.minute) - instant;
+    }
+    const local = row.t + offset;
+    const index = Math.floor(local / dayMs);
+    if (index !== dateIndex) {
+      dateIndex = index;
+      const midnight = index * dayMs;
+      const date = new Date(midnight);
+      day = date.toISOString().slice(0, 10);
+      month = day.slice(0, 7);
+      year = date.getUTCFullYear();
+      dow = (date.getUTCDay() + 6) % 7;
+      // Le jeudi détermine l'année ISO, qui diffère parfois de l'année civile.
+      const thursday = midnight + (3 - dow) * dayMs;
+      const isoYear = new Date(thursday).getUTCFullYear();
+      const isoWeek = 1 + Math.floor((thursday - Date.UTC(isoYear, 0, 1)) / (7 * dayMs));
+      week = isoYear + '-W' + String(isoWeek).padStart(2, '0');
+    }
+    row.day = day;
+    row.month = month;
+    row.year = year;
+    row.week = week;
+    row.dow = dow;
+    row.minute = Math.floor((local - index * dayMs) / 60000);
+    row.hour = Math.floor(row.minute / 60);
+  }
+  return rows;
+}
+
+// Entrée triée de la plus ancienne à la plus récente, même après filtrage.
+function summarize(rows) {
+  const n = rows.length;
+  const days = {}, weeks = {}, months = {}, years = {};
+  const dows = Array(7).fill(0), hours = Array(24).fill(0), minutes = Array(1440).fill(0);
+  const heat = Array.from({length: 7}, () => Array(24).fill(0));
+  const hashtags = new Map(), handles = new Map();
+  let post = 0, reply = 0, rt = 0, media = 0, link = 0;
+  let maxGap = -1, gapEnd = 0;
+  const likeValues = [], rtValues = [];
+  let topLikes = null, topRts = null;
+  const increment = (obj, key) => { obj[key] = (obj[key] || 0) + 1; };
+  const bump = (map, key) => { if (key) map.set(key, (map.get(key) || 0) + 1); };
+  const normalize = value => String(value).trim().replace(/^[@#]/, '').normalize('NFC').toLowerCase();
+  for (let i = 0; i < n; i++) {
+    const row = rows[i];
+    increment(days, row.day);
+    increment(weeks, row.week);
+    increment(months, row.month);
+    increment(years, row.year);
+    dows[row.dow]++;
+    hours[row.hour]++;
+    minutes[row.minute]++;
+    heat[row.dow][row.hour]++;
+    if (i > 0) {
+      const ms = row.t - rows[i - 1].t;
+      if (ms > maxGap) { maxGap = ms; gapEnd = i; }
+    }
+    if (row.kind === 'rt') { rt++; continue; }
+    if (row.kind === 'reply') {
+      reply++;
+      if (row.to) bump(handles, normalize(row.to));
+    } else post++;
+    if (row.media) media++;
+    if (row.link) link++;
+    if (row.tags && row.tags.length) {
+      // Un hashtag répété dans une seule publication ne compte qu'une fois.
+      const once = new Set(row.tags.map(normalize));
+      for (const key of once) bump(hashtags, key);
+    }
+    if (Number.isFinite(row.likes) && row.likes >= 0) {
+      likeValues.push(row.likes);
+      if (!topLikes || row.likes > topLikes.likes) topLikes = row;
+    }
+    if (Number.isFinite(row.rts) && row.rts >= 0) {
+      rtValues.push(row.rts);
+      if (!topRts || row.rts > topRts.rts) topRts = row;
+    }
+  }
+  const authored = post + reply;
+  function distribution(values, top) {
+    const known = values.length, missing = authored - known;
+    if (!known) return {known, missing, total: null, median: null, topShare: null, top: null};
+    values.sort((a,b) => b - a);
+    const total = values.reduce((sum, num) => sum + num, 0);
+    const middle = Math.floor(known / 2);
+    const median = known % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2;
+    const k = Math.ceil(known / 100);
+    let sum = 0;
+    for (let i = 0; i < k; i++) sum += values[i];
+    return {known, missing, total, median, topShare: total ? sum / total : null, top};
+  }
+  function ranked(map) {
+    return Array.from(map, ([key, count]) => ({key, count}))
+      .sort((a,b) => b.count - a.count || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  }
+  function highest(counts) {
+    let best = null;
+    for (const key of Object.keys(counts)) {
+      const count = counts[key];
+      if (!best || count > best.count || (count === best.count && key < best.key)) best = {key, count};
+    }
+    return best;
+  }
+  // Fenêtres glissantes semi-ouvertes en temps écoulé, indépendantes du fuseau.
+  function peak(duration) {
+    let left = 0, first = 0, count = 0;
+    for (let right = 0; right < n; right++) {
+      while (rows[right].t - rows[left].t >= duration) left++;
+      if (right + 1 - left > count) { first = left; count = right + 1 - left; }
+    }
+    return count ? {count, start: rows[first], end: rows[first + count - 1]} : null;
+  }
+  const dates = Object.keys(days).sort();
+  const activeDays = dates.length, dayMs = 86400000;
+  const spanDays = n ? 1 + (Date.parse(dates[activeDays - 1]) - Date.parse(dates[0])) / dayMs : 0;
+  let runStart = 0, bestStart = 0, longest = 0, previous;
+  for (let i = 0; i < activeDays; i++) {
+    const date = Date.parse(dates[i]);
+    if (date - previous !== dayMs) runStart = i;
+    previous = date;
+    if (i - runStart + 1 > longest) { bestStart = runStart; longest = i - runStart + 1; }
+  }
+  const streak = longest ? {count: longest, start: dates[bestStart], end: dates[bestStart + longest - 1]} : null;
+  const silence = maxGap < 0 ? null : {ms: maxGap, start: rows[gapEnd - 1], end: rows[gapEnd]};
+  return {
+    n, post, reply, rt, authored, media, link, days, weeks, months, years,
+    topDay: highest(days), topWeek: highest(weeks), topMonth: highest(months), topYear: highest(years),
+    dows, hours, minutes, heat, likes: distribution(likeValues, topLikes), rts: distribution(rtValues, topRts),
+    activeDays, spanDays, streak, silence,
+    peak60: peak(3600000), peak24: peak(dayMs), peak7: peak(7 * dayMs),
+    tags: ranked(hashtags), replies: ranked(handles)
+  };
+}
+
+// Profils annuels. La longueur inclut les liens et les mentions tels qu'archivés.
+function evolution(rows) {
+  const profiles = new Map();
+  for (const row of rows) {
+    const year = row.year;
+    if (!profiles.has(year)) {
+      profiles.set(year, {
+        year, n: 0, post: 0, reply: 0, rt: 0, night: 0, weekend: 0,
+        days: new Set(), hours: Array(24).fill(0), likes: [], lengths: [], recipients: new Set()
+      });
+    }
+    const p = profiles.get(year);
+    p.n++;
+    p.days.add(row.day);
+    p.hours[row.hour]++;
+    if (row.hour < 6) p.night++;
+    if (row.dow >= 5) p.weekend++;
+    if (row.kind === 'rt') { p.rt++; continue; }
+    if (row.kind === 'reply') {
+      p.reply++;
+      const handle = (row.to || '').trim().replace(/^@/, '').normalize('NFC').toLowerCase();
+      if (handle) p.recipients.add(handle);
+    } else p.post++;
+    if (Number.isFinite(row.likes) && row.likes >= 0) p.likes.push(row.likes);
+    if (typeof row.text === 'string') {
+      let length = 0;
+      for (const point of row.text) length++;
+      p.lengths.push(length);
+    }
+  }
+  function median(values) {
+    if (!values.length) return null;
+    values.sort((a,b) => a - b);
+    const mid = Math.floor(values.length / 2);
+    return values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2;
+  }
+  return Array.from(profiles.values()).sort((a,b) => a.year - b.year).map(p => ({
+    year: p.year, n: p.n, post: p.post, reply: p.reply, rt: p.rt,
+    activeDays: p.days.size, night: p.night, weekend: p.weekend,
+    peakHour: p.hours.indexOf(Math.max(...p.hours)), medianLikes: median(p.likes),
+    medianLength: median(p.lengths), distinctRecipients: p.recipients.size
+  }));
+}
+
+// Ce lecteur est autonome pour pouvoir fonctionner aussi dans un Web Worker.
+async function readArchive(files, progress = () => {}, lang = 'fr') {
+  const local=(fr,en,zh)=>lang==='en'?en:lang==='zh'?zh:fr;
+  const count=n=>n.toLocaleString(local('fr-FR','en-US','zh-CN'));
+  const report = {files: [], raw: 0, duplicates: 0, invalid: 0, warnings: []};
+  const rows = [], seen = new Set(), sources = [];
+  const isPart = name => /^tweets?(?:[._-]part[._-]?\d+)?\.(?:js|json)$/i.test(name);
+  const leaf = name => name.split(/[\\/]/).pop();
+  const failZip = () => { throw Error(local("Décompresse ton ZIP puis choisis le dossier data de l’archive.","Unzip your archive and choose its data folder.","请解压 ZIP 存档，然后选择其中的 data 文件夹。")); };
+  const integer = value => {
+    if (typeof value !== 'number' && !(typeof value === 'string' && /^\d+$/.test(value))) return null;
+    const n = Number(value);
+    return Number.isSafeInteger(n) && n >= 0 ? n : null;
+  };
+  const string = s => typeof s === 'string' ? s : '';
+  const array = s => Array.isArray(s) ? s : [];
+  function add(record) {
+    report.raw++;
+    const obj = record?.tweet ?? record;
+    const id = obj?.id_str || obj?.id;
+    let date = string(obj?.created_at);
+    if (/^\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?$/.test(date)) date += 'Z';
+    const t = Date.parse(date);
+    if (!id || !(typeof id === 'string' || Number.isSafeInteger(id)) || !/^\d+$/.test(id) || !Number.isFinite(t)) {
+      report.invalid++;
+      return;
+    }
+    const key = String(id);
+    if (seen.has(key)) { report.duplicates++; return; }
+    seen.add(key);
+    const text = (string(obj.extended_tweet?.full_text) || string(obj.full_text) || string(obj.text))
+      .replace(/&(?:lt|gt|amp);/g, entity => ({'&lt;':'<','&gt;':'>','&amp;':'&'})[entity]);
+    const refs = array(obj.referenced_tweets);
+    const to = string(obj.in_reply_to_screen_name).replace(/^@/,'');
+    const rt = obj.retweeted_status || obj.retweeted_status_id_str || obj.retweeted_status_id || refs.some(r => r?.type === 'retweeted') || /^\s*RT\s+@[a-z0-9_]+\s*:/i.test(text);
+    const reply = to || obj.in_reply_to_status_id_str || obj.in_reply_to_status_id || obj.in_reply_to_user_id_str || obj.in_reply_to_user_id || refs.some(r => r?.type === 'replied_to');
+    const entities = obj.extended_tweet?.entities ?? obj.entities;
+    const media = !!(array(entities?.media).length || array(obj.extended_entities?.media).length || array(obj.attachments?.media_keys).length);
+    const link = Array.isArray(entities?.urls) ? entities.urls.length > 0 : /https?:\/\//i.test(text) && !media;
+    const tags = Array.isArray(entities?.hashtags)
+      ? entities.hashtags.map(h => string(h?.text || h?.tag)).filter(Boolean)
+      : Array.from(text.matchAll(/(?:^|[^\p{L}\p{M}\p{N}_])#([\p{L}\p{M}\p{N}_]+)/gu), m => m[1]);
+    rows.push({id:key, t, text, kind:rt?'rt':reply?'reply':'post',
+      likes:integer(obj.favorite_count ?? obj.like_count ?? obj.public_metrics?.like_count),
+      rts:integer(obj.retweet_count ?? obj.public_metrics?.retweet_count),
+      to:rt?'':to, media, link, lang:string(obj.lang), tags});
+  }
+
+  // Lecture du répertoire central du ZIP. Les autres fichiers, dont les médias, restent sur disque.
+  const crcTable = Uint32Array.from({length:256}, (_, n) => {
+    for (let j=0; j<8; j++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+    return n;
+  });
+  async function indexZip(file) {
+    const read = async (at,n) => {
+      if (!(at>=0 && n>=0 && at+n<=file.size)) failZip();
+      return new DataView(await file.slice(at, at+n).arrayBuffer());
+    };
+    const u16 = (v,at) => v.getUint16(at,true);
+    const u32 = (v,at) => v.getUint32(at,true);
+    const u64 = (v,at) => Number(v.getBigUint64(at,true));
+    const base = Math.max(0,file.size-65557);
+    const tail = await read(base,file.size-base);
+    let p = tail.byteLength - 22;
+    while (p>=0 && (u32(tail,p)!==0x06054b50 || p+22+u16(tail,p+20)!==tail.byteLength)) p--;
+    if (p<0 || u16(tail,p+4)!==0) failZip();
+    let count=u16(tail,p+10), length=u32(tail,p+12), start=u32(tail,p+16);
+    const max = 0xffffffff;
+    if (count===65535 || length===max || start===max) {
+      const loc = await read(base+p-20,20);
+      if (u32(loc,0)!==0x07064b50) failZip();
+      const zip64 = await read(u64(loc,8),56);
+      if (u32(zip64,0)!==0x06064b50) failZip();
+      count=u64(zip64,32); length=u64(zip64,40); start=u64(zip64,48);
+    }
+    if (count>length/46 || start+length>file.size) failZip();
+    let cursor = start, block, offset;
+    const decoder = new TextDecoder();
+    for (let i=0; i<count; i++) {
+      if (!block || cursor+196651>offset+block.byteLength && offset+block.byteLength<start+length) {
+        offset = cursor;
+        block = await read(offset,Math.min(2**21,start+length-offset));
+      }
+      const at = cursor-offset;
+      if (at+46>block.byteLength || u32(block,at)!==0x02014b50) failZip();
+      const nameSize=u16(block,at+28), extraSize=u16(block,at+30);
+      const extraStart=at+46+nameSize;
+      cursor+=46+nameSize+extraSize+u16(block,at+32);
+      if (cursor>start+length) failZip();
+      const path=decoder.decode(new Uint8Array(block.buffer, at+46, nameSize));
+      const name=leaf(path);
+      if (!isPart(name) || /(^|\/)__MACOSX\//.test(path)) continue;
+      const method=u16(block,at+10), checksum=u32(block,at+16);
+      if ((u16(block,at+8)&1) || ![0,8].includes(method)) failZip();
+      let compressed=u32(block,at+20), size=u32(block,at+24), address=u32(block,at+42);
+      if ([compressed,size,address].includes(max)) {
+        let x=extraStart;
+        while (x+4<=extraStart+extraSize && u16(block,x)!==1) x+=4+u16(block,x+2);
+        if (x+4>extraStart+extraSize) failZip();
+        x+=4;
+        if (size===max) { size=u64(block,x); x+=8; }
+        if (compressed===max) { compressed=u64(block,x); x+=8; }
+        if (address===max) address=u64(block,x);
+      }
+      const header=await read(address,30);
+      if (u32(header,0)!==0x04034b50) failZip();
+      const begin=address+30+u16(header,26)+u16(header,28);
+      if (begin+compressed>start) failZip();
+      const slice = file.slice(begin,begin+compressed);
+      sources.push({name, size, checksum, stream() {
+        if (method===0) return slice.stream();
+        try { return slice.stream().pipeThrough(new DecompressionStream('deflate-raw')); }
+        catch { failZip(); }
+      }});
+    }
+  }
+
+  // Seul le tableau JSON est lu. Chaque objet est décodé dès que sa dernière accolade arrive.
+  async function parse(src, label) {
+    const bad = () => { throw Error(local("Format inattendu dans "+src.name+". Choisis tweets.js et toutes ses parties dans data.","Unexpected format in "+src.name+". Select tweets.js and all of its parts in data.",src.name+" 的格式不正确。请选择 data 中的 tweets.js 及所有分卷。")); };
+    const decoder = new TextDecoder('utf-8',{fatal:true});
+    const reader = src.stream().getReader();
+    let state='prefix', prefix='', depth=0, quoted=false, escape=false, partial='';
+    let bytes=0, check=0xffffffff, last=Date.now();
+    function ingest(s) {
+      let begin=0;
+      for (let i=0;i<s.length;i++) {
+        const c = s[i];
+        if (depth) {
+          if (quoted) {
+            if (escape) escape=false;
+            else if (c==='\\') escape=true;
+            else if (c==='"') quoted=false;
+          } else if (c==='"') quoted=true;
+          else if (c==='{') depth++;
+          else if (c==='}' && --depth===0) {
+            const json = partial+s.slice(begin,i+1);
+            partial='';
+            let obj;
+            try { obj=JSON.parse(json); } catch { bad(); }
+            add(obj);
+            state='comma';
+          }
+        } else if (state==='prefix') {
+          if (c==='[') {
+            if (!/^\s*(?:(?:window\.)?YTD\.tweets?\.part\d+\s*=\s*)?$/i.test(prefix)) bad();
+            state='first';
+          } else {
+            prefix+=c;
+            if (prefix.length>4096) bad();
+          }
+        } else if (c===' ' || c==='\n' || c==='\r' || c==='\t' || c==='\ufeff') continue;
+        else if ((state==='first' || state==='next') && c==='{') {
+          depth=1; begin=i;
+        } else if (state==='comma' && c===',') state='next';
+        else if ((state==='first' || state==='comma') && c===']') state='end';
+        else if (state==='end' && c===';') state='done';
+        else bad();
+      }
+      if (depth) {
+        partial+=s.slice(begin);
+        if (partial.length>16777216) bad();
+      }
+    }
+    progress(label);
+    try {
+      while (true) {
+        const {value,done}=await reader.read();
+        if (done) break;
+        bytes+=value.length;
+        if (bytes>src.size) failZip();
+        if (src.checksum!=null) {
+          for (let i=0;i<value.length;i++) check=crcTable[(check^value[i])&255]^(check>>>8);
+        }
+        ingest(decoder.decode(value,{stream:true}));
+        if (Date.now()-last>250) {
+          last=Date.now();
+          progress(label+" · "+Math.floor(100*bytes/src.size)+" % · "+count(rows.length)+local(" tweets"," tweets"," 条推文"));
+        }
+      }
+      ingest(decoder.decode());
+      if (bytes!==src.size || (src.checksum!=null && ((check^0xffffffff)>>>0)!==src.checksum)) failZip();
+      if (state!=='end' && state!=='done') bad();
+    } finally { await reader.cancel().catch(()=>{}); }
+  }
+  for (const f of files) {
+    const path=f.webkitRelativePath || f.name;
+    if (/(^|\/)__MACOSX\//.test(path)) continue;
+    if (isPart(leaf(path))) sources.push({name:leaf(path),size:f.size,stream:()=>f.stream()});
+    else if (!f.webkitRelativePath && /\.zip$/i.test(f.name)) {
+      progress(local("Recherche des tweets dans le ZIP…","Looking for tweet files in the ZIP…","正在查找 ZIP 中的推文文件…"));
+      try { await indexZip(f); } catch { failZip(); }
+    }
+  }
+  if (!sources.length) throw Error(local("Aucun fichier de tweets trouvé. Choisis le dossier data, le ZIP de X ou les fichiers tweets.js et tweets-part*.js.","No tweet files found. Choose the data folder, X ZIP archive or tweets.js and tweets-part*.js.","未找到推文文件。请选择 data 文件夹、X 的 ZIP 存档或 tweets.js 及 tweets-part*.js 文件。"));
+  const partIndex = src => Number(src.name.match(/part[._-]?(\d+)/i)?.[1] || 0);
+  sources.sort((a,b)=>partIndex(a)-partIndex(b) || a.name.localeCompare(b.name,'fr',{numeric:true}));
+  for (const [i,src] of sources.entries()) {
+    await parse(src, local("Lecture de ","Reading ","正在读取 ")+src.name+" ("+(i+1)+"/"+sources.length+")");
+    report.files.push(src.name);
+  }
+  if (!rows.length) throw Error(local("Aucun tweet avec un identifiant et une date valides dans cette sélection.","No tweet with a valid ID and date was found.","没有找到同时包含有效 ID 和日期的推文。"));
+  if (report.invalid) report.warnings.push('invalid');
+  if (partIndex(sources[0])>0) report.warnings.push('firstMissing');
+  if (sources.some((s,i)=>i>0 && partIndex(s)>partIndex(sources[i-1])+1)) report.warnings.push('gap');
+  progress(local("Tri chronologique de "+count(rows.length)+" tweets…","Sorting "+count(rows.length)+" tweets…","正在按时间排序 "+count(rows.length)+" 条推文…"));
+  rows.sort((a,b)=>a.t-b.t || a.id.length-b.id.length || (a.id<b.id?-1:1));
+  return {rows, report};
+}
+
+'use strict';
+// Language preferences affect the interface. An imported tweet is always shown as written.
+const $=id=>document.getElementById(id);
+const queryParams=new URLSearchParams(location.search);
+const supported=['fr','en','zh'];
+const languageCode=s=>String(s||'').toLowerCase().split('-')[0];
+let lang=[queryParams.get('lang'),...(navigator.languages||[]),navigator.language].map(languageCode).find(l=>supported.includes(l))||'en';
+const L=(fr,en,zh)=>lang==='fr'?fr:lang==='zh'?zh:en;
+const nums={fr:new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}),en:new Intl.NumberFormat('en-US',{maximumFractionDigits:1}),zh:new Intl.NumberFormat('zh-CN',{maximumFractionDigits:1})};
+const fmt=x=>x==null?L('n.d.','N/A','无数据'):nums[lang].format(x);
+const pct=x=>x==null?fmt(null):fmt(100*x)+L(' %','%','%');
+const pad=n=>String(n).padStart(2,'0'), seq=n=>Array.from({length:n},(_,i)=>i);
+const isoTime=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const mm=m=>lang==='fr'?isoTime(m).replace(':',' h '):isoTime(m);
+const esc=x=>String(x??'').replace(/[<>&"']/g,x=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[x]);
+let months,dows,tweetKind,navs;
+const fr=d=>lang==='zh'?d.slice(0,4)+'年'+Number(d.slice(5,7))+'月'+Number(d.slice(8,10))+'日':Number(d.slice(8,10))+' '+months[Number(d.slice(5,7))-1]+' '+d.slice(0,4);
+const frMonth=d=>lang==='zh'?d.slice(0,4)+'年'+Number(d.slice(5,7))+'月':months[Number(d.slice(5,7))-1]+' '+d.slice(0,4);
+const stamp=r=>fr(r.day)+L(' à ',' at ',' ')+mm(r.minute);
+const amount=n=>fmt(n)+L(n>1?' tweets':' tweet',n===1?' tweet':' tweets',' 条推文');
+function weekLabel(k){
+ const [a,z]=weekDates(k);
+ if(lang==='zh')return fr(a)+'至'+fr(z);
+ return (a.slice(0,7)===z.slice(0,7)?Number(a.slice(8)):a.slice(0,4)===z.slice(0,4)?fr(a).slice(0,-5):fr(a))+L(' au ',' to ','至')+fr(z);
+}
+function setLabels(){
+ document.documentElement.lang=L('fr','en','zh-CN');
+ document.title=L('Fréquence · Mon archive Twitter','Fréquence · My Twitter archive','Fréquence · 我的推文存档');
+ $('language').value=lang;
+ months=L(['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
+ ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],seq(12).map(i=>(i+1)+'月'));
+ dows=L(['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],['周一','周二','周三','周四','周五','周六','周日']);
+ tweetKind={post:L('Publication','Post','原创推文'),reply:L('Réponse','Reply','回复'),rt:L('Retweet effectué','Repost','转推')};
+ navs=[['overview',L('Vue d’ensemble','Overview','概览')],['time',L('Heures et minutes','Hours & minutes','时分分布')],['records',L('Records','Records','纪录')],['impact',L('Réactions','Engagement','互动')],['years',L('Au fil des ans','Year by year','历年变化')],['list',L('Explorer','Explore','浏览')]];
+ const strings={
+ '.brandnote':['Archive Twitter','Twitter archive','推文存档'],
+ '#localText':['Calcul local','On-device analysis','本地分析'],
+ '#how':['Méthode','Method','统计方法'],
+ '#change':['Changer d’archive','Switch archive','更换存档'],
+ '#eyebrow':['Ton historique Twitter','Your Twitter history','你的推文足迹'],
+ '.lead h1':['À quelle heure<br>tweetes-tu<span> ?</span>','When do<br>you tweet<span>?</span>','你习惯在<br>几点发推<span>？</span>'],
+ '.lead>p':['Une journée compte 1 440 minutes. As-tu déjà tweeté à chacune d’elles depuis ton premier tweet ?','There are 1,440 minutes in a day. Have you tweeted at every one of them since your first post?','一天有 1,440 分钟。从第一条推文到现在，你是否在每个时刻都发过推？'],
+ '.drop strong':['Dépose ton archive ici','Drop your archive here','将存档拖到这里'],
+ '.drop p':['Dossier <code>data</code>, archive ZIP ou fichiers <code>tweets*.js</code>','Your <code>data</code> folder, ZIP archive or <code>tweets*.js</code> files','选择 <code>data</code> 文件夹、ZIP 存档或 <code>tweets*.js</code> 文件'],
+ '.drop .primary':['Choisir le dossier','Choose folder','选择文件夹'],
+ '.drop .bordered':['Ouvrir des fichiers','Choose files','选择文件'],
+ '#demo':['Explorer avec des données fictives <span>↗</span>','Explore the demo with sample data <span>↗</span>','用模拟数据体验 <span>↗</span>'],
+ 'figcaption':['Illustration · Un point par minute de la journée','Illustration · One dot for each minute of the day','示意图 · 每个点代表一天中的一分钟'],
+ '#home .homefoot span':['Tes tweets restent dans cet onglet. Seuls les fichiers de tweets sont analysés.','Your tweets stay in this tab. Only tweet files are analyzed.','推文仅在当前标签页中处理。程序只分析推文文件。'],
+ '[data-act="help"]':['Où sont mes tweets ?','Where are my tweets?','如何找到推文文件？'],
+ '#demoText':['Cette démo utilise des tweets fictifs.','This demo uses fictional tweets.','演示中使用的推文均为虚构。'],
+ '#demoBar button':['Charger mes tweets ↗','Load my tweets ↗','载入我的推文 ↗'],
+ '#export':['Exporter ↓','Export ↓','导出 ↓'],
+ '#clear':['Effacer','Reset','重置'],
+ '#app .homefoot button':['Comprendre les calculs','How the numbers work','查看统计方法'],
+ '#cancel':['Annuler','Cancel','取消'],
+ '#loading p':['Tes fichiers restent sur cet appareil.','Your files stay on this device.','文件只在本机处理。']
+ };
+ for(const [selector,labels] of Object.entries(strings))document.querySelector(selector).innerHTML=L(...labels);
+ const types=L(['Tous les tweets','Écrits par moi','Hors réponses et RT','Réponses','Retweets effectués','Écrits avec média','Écrits avec lien'],['All tweets','Written by me','Original posts','Replies','My reposts','My posts with media','My posts with links'],['全部推文','我写的推文','原创推文','回复','我的转推','我发布的含媒体推文','我发布的含链接推文']);
+ Array.from($('type').options).forEach((opt,i)=>opt.textContent=types[i]);
+ $('query').placeholder=L('Mot, hashtag, @compte…','Word, hashtag, @handle…','关键词、话题、@用户名…');
+ $('clear').title=L('Effacer les filtres','Clear filters','清除筛选条件');
+ for(const [id,names] of Object.entries({close:['Fermer','Close','关闭'],zone:['Fuseau horaire','Time zone','时区'],query:['Rechercher dans les tweets','Search tweets','搜索推文'],year:['Année','Year','年份'],type:['Type de publication','Post type','推文类型']}))$(id).setAttribute('aria-label',L(...names));
+ const device=Intl.DateTimeFormat().resolvedOptions().timeZone;
+ const zones=new Map([['Europe/Paris',L('Paris','Paris','巴黎')],['UTC','UTC'],['Asia/Shanghai',L('Pékin','Beijing','北京时间')]]);
+ if(device&&!zones.has(device))zones.set(device,device.replaceAll('_',' '));
+ $('zone').replaceChildren(...Array.from(zones,([k,v])=>new Option(v,k)));$('zone').value=zone;
+}
+
+const icon=name=>'<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+({likes:'M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z',rts:'M2 8l4-4 4 4M6 4v12q0 3 3 3h4M22 16l-4 4-4-4m4 4V8q0-3-3-3h-4',day:'M4 5h16v16H4ZM4 10h16M8 3v4M16 3v4M8 14h2M8 17h4',week:'M4 5h16v16H4ZM4 10h16M8 3v4M16 3v4M7 15h2M11 15h2M15 15h2',arrow:'M6 18L18 6M6 6h12v12'})[name]+'"/></svg>';
+const action=(a,k='')=>' data-act="'+a+'" data-key="'+esc(k)+'"', b=(s,a,k='',cls='bordered')=>'<button class="'+cls+'"'+action(a,k)+'>'+esc(s)+'</button>';
+const note=s=>'<p class="note">'+s+'</p>', seg=(items,selected,act)=>'<div class="segment">'+items.map(([k,label])=>'<button'+action(act,k)+' class="'+(k===selected?'on':'')+'" aria-pressed="'+(k===selected)+'">'+label+'</button>').join('')+'</div>';
+const head=(title,desc='',right='')=>'<div class="panelhead"><div><h2>'+title+'</h2>'+(desc?note(desc):'')+'</div>'+right+'</div>';
+const panel=(html,cls='')=>'<section class="panel '+cls+'">'+html+'</section>', grid=(html,four=false)=>'<div class="grid'+(four?' four':'')+'">'+html+'</div>';
+function card(title,value,sub,a='',k='',ico='arrow'){
+ const el=a?'button':'div';
+ return '<'+el+' class="card"'+(a?action(a,k):'')+'><span class="k">'+title+(a?icon(ico):'')+'</span><b>'+value+'</b><small>'+sub+'</small></'+el+'>';
+}
+function weekDates(k){
+ const y=Number(k.slice(0,4)),w=Number(k.slice(-2)),jan4=new Date(Date.UTC(y,0,4));
+ const t=jan4.getTime()+((w-1)*7-(jan4.getUTCDay()+6)%7)*86400000;
+ return [t,t+6*86400000].map(t=>new Date(t).toISOString().slice(0,10));
+}
+const week53=y=>weekDates(y+'-W53')[0].slice(0,4)===String(y)&&new Date(weekDates(y+'-W53')[0]+'T00:00Z').getUTCDate()<=28;
+let all=[], rows=[], report, stats, tab='overview', mode='month', zone='Europe/Paris', scope='', from='', until='', demo=false, currentMinute=317, rank='likes', page=0, sort='new', detail=null, worker, workerUrl, job=0, timer;
+const PAGE=20;
+function clock(){
+ let svg='<svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" aria-label="'+L('Cadran illustratif de 1 440 minutes','Illustration of all 1,440 minutes','一天 1,440 分钟示意图')+'" >';
+ for(let h=0;h<24;h++){
+  for(let m=0;m<60;m++){
+   const j=h*60+m,ang=j*Math.PI/720,r=126+Math.floor(m/10)*18.7+Math.sin(j*.14)*2.5;
+   const a=(h+(m%10+.5)/10)*Math.PI/12, intensity=.43+.19*Math.sin(ang*2-1.6)+.18*Math.cos(ang*4+1)+.14*Math.sin(ang*7+1)+.09*Math.cos(j*16.713);
+   const v=Math.max(.08,Math.min(1,intensity)), hot=(h>=4&&h<=6)||(h>=17&&h<=18);
+   svg+='<circle cx="'+(280+r*Math.sin(a)).toFixed(1)+'" cy="'+(280-r*Math.cos(a)).toFixed(1)+'" r="'+(1.05+v*(r/50+1)).toFixed(2)+'" fill="'+(hot?'#ed5523':'#172a2c')+'" opacity="'+(.25+v*.74).toFixed(2)+'"/>';
+  }
+  const theta=h*Math.PI/12;
+  svg+='<g transform="translate('+(280+252*Math.sin(theta))+' '+(280-252*Math.cos(theta))+')"><text text-anchor="middle" dominant-baseline="central" fill="'+(h===5?'#d34412':'#586763')+'" font-size="13" font-family="monospace">'+pad(h)+'</text></g>';
+ }
+ $('clock').innerHTML=svg+'<text x="280" y="280" text-anchor="middle" font-size="53" font-weight="620" letter-spacing="-2.5" fill="#192523">05<tspan fill="#ed5523">:</tspan>17</text><text x="280" y="309" text-anchor="middle" font-size="11.5" font-weight="550" letter-spacing="2.1" fill="#61706f">'+L('1 440 MINUTES','1,440 MINUTES','1,440 分钟')+'</text></svg>';
+}
+function show(title,html){
+ $('tip').hidden=true;$('dtitle').textContent=title;$('dbody').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0;
+}
+function error(e){show(L('Lecture interrompue','Import stopped','导入中断'),'<p>'+esc(e.message||e)+'</p>'+b(L('Choisir le dossier data','Select data folder','选择 data 文件夹'),'folder','','primary'))}
+function resetJob(){job++;if(worker)worker.terminate();if(workerUrl)URL.revokeObjectURL(workerUrl);worker=workerUrl=null;$('loading').close()}
+function start(){
+ $('modal').close();resetJob();$('progress').textContent=L('Préparation de l’archive…','Preparing archive…','正在准备存档…');$('loading').showModal();return job;
+}
+async function loadFiles(fileList){
+ const files=Array.from(fileList).filter(f=>/^tweets?(?:[._-]part[._-]?\d+)?\.(js|json)$/i.test(f.name)||(!f.webkitRelativePath&&/\.zip$/i.test(f.name)));
+ if(!fileList.length)return;
+ const token=start();
+ const progress=x=>{$('progress').textContent=x};
+ const done=x=>{if(token!==job)return;resetJob();install(x,false)};
+ const fail=e=>{if(token!==job)return;resetJob();error(e)};
+ async function fallback(){
+  try{const x=await readArchive(files,progress,lang);annotate(x.rows,zone);done(x)}catch(e){fail(e)}
+ }
+ try{
+  const code=[readArchive.toString(),annotate.toString(),
+   'onmessage=async e=>{try{const x=await readArchive(e.data.files,s=>postMessage({msg:s}),e.data.lang);postMessage({msg:e.data.status});annotate(x.rows,e.data.zone);postMessage({report:x.report});for(let i=0;i<x.rows.length;i+=10000){postMessage({chunk:x.rows.slice(i,i+10000)});x.rows.fill(null,i,i+10000)}postMessage({done:true})}catch(err){postMessage({err:err.message})}}'
+  ].join('\n');
+  workerUrl=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+  worker=new Worker(workerUrl);
+  const x={rows:[]};let started=false;
+  worker.onmessage=e=>{
+   if(token!==job)return;started=true;const d=e.data;
+   if(d.msg)progress(d.msg);
+   if(d.report)x.report=d.report;
+   if(d.chunk)x.rows.push(...d.chunk);
+   if(d.err)fail(Error(d.err));
+   if(d.done)done(x);
+  };
+  worker.onerror=e=>{e.preventDefault();if(!started)fallback();else fail(Error(L('Le traitement a été interrompu. Essaie les fichiers tweets.js décompressés.','Processing stopped. Try the unzipped tweet files.','处理中断，请尝试选择解压后的推文文件。')))};
+  worker.postMessage({files,zone,lang,status:L('Calcul des horaires et des semaines…','Calculating times and weeks…','正在计算时段和周数…')});
+ }catch{await fallback()}
+}
+async function dropped(dt){
+ const files=Array.from(dt.files), entries=Array.from(dt.items||[],i=>i.webkitGetAsEntry?.()).filter(Boolean);
+ if(!entries.some(e=>e.isDirectory))return loadFiles(files);
+ const found=[];
+ async function walk(entry,depth){
+  if(entry.isFile){if(/^tweets?(?:[._-]part[._-]?\d+)?\.(js|json)$/i.test(entry.name))found.push(await new Promise((ok,no)=>entry.file(ok,no)));return}
+  if(!entry.isDirectory||depth>3||(depth>0&&/(media|__MACOSX|assets)/i.test(entry.name)))return;
+  const reader=entry.createReader();
+  while(true){const batch=await new Promise((ok,no)=>reader.readEntries(ok,no));if(!batch.length)break;for(const child of batch)await walk(child,depth+1)}
+ }
+ try{for(const entry of entries)await walk(entry,0);if(!found.length)throw Error(L('Choisis le dossier data ou les fichiers tweets.js et leurs éventuelles parties.','Choose the data folder or tweets.js and its parts.','请选择 data 文件夹或 tweets.js 及其所有分卷。'));return loadFiles(found)}catch(e){error(e)}
+}
+function sample(redraw=false){
+ let seed=127;
+ const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),pick=a=>a[Math.floor(rand()*a.length)];
+ const themes=L(['Photo','Vélo','Cinéma','Sciences','Architecture','Nature','Espace','Lecture'],['Photo','Cycling','Cinema','Science','Architecture','Nature','Space','Books'],['摄影','骑行','电影','科学','建筑','自然','太空','阅读']);
+ const texts=L(['Lumière de fin de journée sur le port.','Un détour par la vallée avant de rentrer.','Quel film avez-vous revu cette année ?','Aujourd’hui, on mesure la vitesse du son dans la cour.','Les plans de la gare de 1905 sont en ligne.','Les premières hirondelles sont de retour.','La Lune passe à côté de Jupiter ce soir.','Projet du dimanche, finir le roman commencé dans le train.'],['Evening light over the harbor.','Taking the long way home through the valley.','Which film did you watch again this year?','Measuring the speed of sound in the schoolyard today.','The 1905 station plans are online.','The first swallows are back.','The Moon passes close to Jupiter tonight.','Sunday plans: finish the book I started on the train.'],['黄昏时分的港口。','回家前绕道山谷。','今年你重温了哪部电影？','今天在院子里测量声速。','1905 年的车站图纸上线了。','第一批燕子飞回来了。','今晚月亮会从木星旁边经过。','周日想把在火车上读了一半的小说看完。']);
+ const list=[];
+ for(let day=Date.UTC(2009,3,7);day<Date.UTC(2026,11,22);day+=86400000){
+  const y=new Date(day).getUTCFullYear(), vol=(y-2008)*.55*(1+Math.sin(day/1.35e10)*.5+Math.cos(day/2.3e10)*.25);
+  let count=rand()<.17?0:Math.floor(rand()*vol*1.6);if(day===Date.UTC(2018,6,15))count=77;
+  for(let i=0;i<count;i++){
+   let t=day+Math.floor((rand()<.022?rand()*24:(rand()>.42?10:17)+5*(rand()+rand()-1))*36e5);
+   const j=Math.floor(rand()*themes.length), who='demo_'+pick(['marine','nord','orbite','velo','lecteur','bleu','riviere','photo']),kind=rand()<.21?'rt':rand()<.48?'reply':'post';
+   const tags=rand()<.29?[themes[j]]:[],likes=Math.floor(rand()**5*(kind==='post'?70:14)*(rand()<.01?21:1)),rts=Math.floor(likes*rand()*.45);
+   list.push({t,id:String(1000+list.length),kind,to:kind==='reply'?who:'',tags,likes,rts,media:rand()<.17,link:rand()<.25,lang,text:(kind==='rt'?'RT @'+who+' : ':kind==='reply'?'@'+who+' ':'')+texts[j]+(tags.length?' #'+tags[0]:'')});
+  }
+ }
+ list.sort((a,b)=>a.t-b.t);annotate(list,zone);
+ const generated={rows:list,report:{raw:list.length,duplicates:0,invalid:0,files:[L('Exemple fictif','Sample data','模拟数据')],warnings:[]}};
+ if(redraw===true){all=list;report=generated.report;return}
+ install(generated,true);
+}
+function install(x,example){
+ clearTimeout(timer);all=x.rows;report=x.report;demo=example;tab='overview';mode='month';rank='likes';sort='new';currentMinute=317;detail=null;
+ $('home').hidden=true;$('app').hidden=false;$('change').hidden=false;$('demoBar').hidden=!demo;
+ updateReport();
+ resetFilters();updateUrl();scrollTo(0,0);
+}
+function updateReport(){
+ const warnings={
+  invalid:L('Certaines lignes ont été écartées car leur identifiant ou leur date est invalide.','Rows with invalid IDs or dates were skipped.','已跳过 ID 或日期无效的记录。'),
+  firstMissing:L('La première partie semble manquer. Ajoute tweets.js ou sélectionne tout le dossier data.','The first part seems to be missing. Add tweets.js or choose the entire data folder.','可能缺少第一部分。请补充 tweets.js 或选择整个 data 文件夹。'),
+  gap:L('La numérotation indique qu’il manque au moins une partie intermédiaire.','A gap in file numbering suggests a missing part.','文件编号不连续，可能有分卷缺失。')
+ };
+ report.warningCodes??=report.warnings.slice();
+ report.warnings=report.warningCodes.map(code=>warnings[code]||code);
+ $('warnBar').hidden=!report.warnings.length;$('warnBar').textContent=report.warnings.join(' ');
+ const n=report.files.length;
+ $('audit').textContent=demo?L('Données fictives','Sample data','模拟数据'):fmt(n)+L(n>1?' fichiers lus':' fichier lu',n===1?' file read':' files read',' 个文件');
+}
+function yearsMenu(){const yrs=Array.from(new Set(all.map(r=>r.year))).reverse();$('year').innerHTML='<option value="">'+L('Toutes les années','All years','全部年份')+'</option>'+yrs.map(y=>'<option>'+y+'</option>').join('')}
+function resetFilters(){yearsMenu();$('query').value='';$('type').value='all';from=until='';apply()}
+function normalize(s){return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')}
+function apply(){
+ clearTimeout(timer);timer=null;const q=normalize($('query').value.trim()),type=$('type').value,y=Number($('year').value);
+ const tests={all:()=>true,author:r=>r.kind!=='rt',post:r=>r.kind==='post',reply:r=>r.kind==='reply',rt:r=>r.kind==='rt',media:r=>r.kind!=='rt'&&r.media,link:r=>r.kind!=='rt'&&r.link};
+ rows=all.filter(r=>(!y||r.year===y)&&(!from||r.day>=from)&&(!until||r.day<=until)&&tests[type](r)&&(!q||normalize(r.text).includes(q)));
+ scope=!!(rows.length!==all.length||q||y||from||until||type!=='all');
+ $('period').textContent=from||until?((from?fr(from):L('Début','Start','开始'))+' → '+(until?fr(until):L('Fin','End','结束'))):L('Dates','Dates','日期');
+ $('clear').disabled=!scope;$('export').disabled=!rows.length;
+ $('total').innerHTML=fmt(rows.length)+' <small>'+L(rows.length>1?'tweets':'tweet',rows.length===1?'tweet':'tweets','条推文')+(scope?L(' sur ',' of ',' / ')+fmt(all.length):'')+'</small>';
+ $('label').textContent=rows.length?fr(rows[0].day)+'  →  '+fr(rows.at(-1).day):L('Aucun résultat','No results','没有结果');
+ $('footnote').textContent=(demo?L('Données fictives','Sample data','模拟数据'):L('Archive locale','Local archive','本地存档'))+' · '+zone+' · '+fmt(all.length)+L(' identifiants uniques',' unique IDs',' 个唯一 ID');
+ stats=summarize(rows);page=0;detail=null;
+ render();
+}
+function render(){
+ $('tabs').innerHTML=navs.map(([k,s])=>'<button'+action('tab',k)+' class="'+(tab===k?'on':'')+'" '+(tab===k?'aria-current="page"':'')+'>'+s+'</button>').join('');
+ $('tip').hidden=true;
+ $('content').innerHTML=rows.length?({overview,time:timeView,records,impact,years:yearsView,list:explore})[tab]():panel('<h2>'+L('Aucun tweet dans cette sélection','No tweets match','未找到推文')+'</h2><p class="muted">'+L('Élargis les dates ou efface le filtre de recherche.','Expand the date range or clear your search.','请扩大日期范围或清除筛选条件。')+'</p>'+b(L('Tout afficher','Show all','显示全部'),'reset'),'empty');
+}
+
+
+const levels=['#edf0eb','#fbe0cb','#f9b992','#f38656','#e45724','#aa360f','#702509'];
+function cell(v,max,title,a,k,heat=false,mark=false){
+ const ratio=v&&max?Math.sqrt(v/max):0,level=v?Math.min(6,1+Math.floor(ratio*5.4)):0;
+ const opt=' class="cell'+(mark?' marked':'')+'" data-tip="'+esc(title)+'" aria-label="'+esc(title)+'"';
+ const size=heat?'100%':v?(4+ratio*(mode==='month'?16:10)).toFixed(2)+'px':'3px';
+ const body='<i style="--s:'+size+';--bg:'+(heat||v?levels[level]:'#d6ddd9')+'"></i>';
+ return v||a==='minutePick'?'<button'+opt+action(a,k)+'>'+body+'</button>':'<span'+opt+'>'+body+'</span>';
+}
+function legend(max,heat,txt){
+ return '<div class="legend">'+txt+'<div class="grow"></div>0 '+levels.map((c,i)=>'<i class="'+(heat?'sq':'')+'" style="--s:'+(i?4+i*2:3)+'px;--bg:'+(i||heat?c:'#d6ddd9')+'"></i>').join('')+' '+fmt(max)+'</div>';
+}
+const peakIndex=a=>a.indexOf(Math.max(...a)), labelHour=h=>pad(h)+L(' h',':00','时');
+function overview(){
+ const s=stats;
+ const winner=(k,title)=>{const r=s[k].top;return card(title,r?fmt(r[k]):L('n.d.','N/A','暂无数据'),r?fr(r.day)+' · '+mm(r.minute):L('Aucun compteur disponible','No counts available','没有可用的计数'),r?'winner':'',k,k)};
+ const types=L(['Hors réponses et retweets','Réponses','Retweets effectués'],['Posts excluding replies and retweets','Replies','Retweets you made'],['推文（不含回复和转推）','回复','你的转推']);
+ return grid(card(L('Journée record','Busiest day','最活跃的一天'),fmt(s.topDay.count),fr(s.topDay.key),'day',s.topDay.key,'day')+card(L('Semaine record','Busiest week','最活跃的一周'),fmt(s.topWeek.count),weekLabel(s.topWeek.key),'week',s.topWeek.key,'week')+winner('likes',L('Plus de likes reçus','Most likes received','单条推文获赞最多'))+winner('rts',L('Plus de retweets reçus','Most retweets received','单条推文被转推最多')),true)+timeline()+
+ grid(panel(head(L('Tes publications','Your tweets','你的推文'),L('Clique sur un type pour lire les tweets correspondants.','Choose a type to read those tweets.','点击类别即可查看对应的推文。'))+rankList(['post','reply','rt'].map((k,i)=>({key:k,count:s[k],title:types[i]})),'kind',3,s.n,true))+
+ panel(head(L('Ton rythme','Posting habits','发推习惯'))+'<div class="rowline split">'+L('Jours actifs','Active days','活跃天数')+' <strong>'+fmt(s.activeDays)+L(' sur ',' of ',' / ')+fmt(s.spanDays)+'</strong></div><div class="rowline split">'+L('Tweets par jour actif','Tweets per active day','每个活跃日的平均推文数')+' <strong>'+fmt(s.n/s.activeDays)+'</strong></div><div class="rowline split">'+L('Heure la plus active','Busiest hour','最活跃的时段')+' '+b(labelHour(peakIndex(s.hours))+' ↗','hour',peakIndex(s.hours),'plain')+'</div>'));
+}
+function timeline(){
+ const monthly=mode==='month',map=monthly?stats.months:stats.weeks,keys=Object.keys(map).sort(),max=Object.values(map).reduce((a,c)=>Math.max(a,c),0);
+ const lastY=Number(keys.at(-1).slice(0,4)),firstY=Number(keys[0].slice(0,4)),start=Math.min(firstY,lastY-19);
+ const width=monthly?12:53;
+ let m='<div class="scroll"><div class="matrix" style="grid-template-columns:52px repeat('+width+',1fr) 63px;grid-auto-rows:'+(monthly?25:23)+'px;min-width:'+(monthly?495:944)+'px"><span class="head side">'+(monthly?L('Année','Year','年份'):'ISO')+'</span>';
+ m+=seq(width).map(i=>'<span class="head">'+(monthly?months[i]:i===0||i===52||(i+1)%4===0?pad(i+1):'')+'</span>').join('')+'<span class="head side end">'+L('Total','Total','合计')+'</span>';
+ for(let y=start;y<=lastY;y++){
+  let total=0,cells='';
+  for(let i=1;i<=width;i++){
+   const k=y+(monthly?'-':'-W')+pad(i),value=map[k]||0;
+   if(i===53&&!week53(y)){cells+='<span></span>';continue}
+   total+=value;
+   const label=(monthly?frMonth(k):L('S'+pad(i),'W'+pad(i),'第'+i+'周')+' · '+weekLabel(k))+' · '+amount(value);
+   cells+=cell(value,max,label,mode,k);
+  }
+  const link=monthly?'year':'isoYear';
+  m+=(total?b(y,link,y,'side'):'<span class="side soft">'+y+'</span>')+cells+(total?b(fmt(total),link,y,'side end'):'<span class="side end soft">0</span>');
+ }
+ const desc=monthly?L('Une ligne par année civile. Clique sur un point pour relire les tweets du mois.','Each row is a calendar year. Click a dot to read that month’s tweets.','每行代表一个自然年。点击圆点查看当月推文。'):L('Les semaines ISO vont du lundi au dimanche. Seules certaines années ont une 53ᵉ semaine.','ISO weeks run from Monday to Sunday. Some ISO years have a 53rd week.','每行代表一个 ISO 周历年，周一至周日为一周。部分年份有第 53 周。');
+ const key=L('Plus le point est grand et foncé, plus tu as publié. Un petit point gris indique zéro tweet dans la sélection.','Larger, darker dots mean more tweets. A small gray dot means no tweets match the filters.','圆点越大、颜色越深，推文越多。灰色小点表示没有符合筛选条件的推文。');
+ return panel(head(L('Chronologie','Timeline','时间线'),desc,seg([['month',L('Mois','Months','按月')],['week',L('Semaines','Weeks','按周')]],mode,'timeline'))+m+'</div></div>'+legend(max,false,key),'mainchart');
+}
+function rankList(list,act,limit=10,base=0,proportion=false){
+ const max=base||list[0]?.count||1;
+ if(!list.length)return note(L('Aucune donnée pour cette sélection.','No data for this selection.','当前筛选条件下暂无数据。'));
+ return list.slice(0,limit).map(r=>'<button class="listitem"'+action(act,r.key)+' style="--w:'+(100*r.count/max).toFixed(2)+'%"><span>'+esc(r.title??r.key)+'</span><strong>'+fmt(r.count)+(proportion?' · '+pct(r.count/base):'')+'</strong></button>').join('');
+}
+function heatmap(mins){
+ const a=mins?stats.minutes:stats.heat.flat(),cols=mins?60:24,max=Math.max(...a);
+ let html='<div class="scroll"><div class="matrix heat '+(mins?'mins':'')+'" style="grid-template-columns:'+(mins?45:81)+'px repeat('+cols+',1fr);grid-auto-rows:'+(mins?18:32)+'px;min-width:'+(mins?858:644)+'px"><span></span>';
+ html+=seq(cols).map(i=>'<span class="head">'+(mins?(i%5===0||i===59?pad(i):''):pad(i))+'</span>').join('');
+ for(let j=0;j<(mins?24:7);j++){
+  html+=b(mins?labelHour(j):dows[j],mins?'hour':'dow',j,'side');
+  for(let i=0;i<cols;i++){
+   const ix=j*cols+i,n=a[ix],title=(mins?mm(ix):dows[j]+' · '+labelHour(i))+' · '+amount(n);
+   html+=cell(n,max,title,mins?'minutePick':'slot',ix,true,mins&&ix===currentMinute);
+  }
+ }
+ return html+'</div></div>'+legend(max,true,mins?L('Les lignes donnent les heures et les colonnes les minutes.','Rows show hours and columns show minutes.','每行代表一小时，每列代表一分钟。'):L('Chaque case cumule les publications de cette heure pour ce jour de la semaine.','Each cell counts all tweets for that weekday and hour.','每格汇总了对应星期和时段内的所有推文。'));
+}
+function minuteInfo(){
+ const a=stats.minutes,n=a[currentMinute],smaller=a.filter(v=>v<n).length,tied=a.filter(v=>v===n).length;
+ const lower=smaller?L(fmt(smaller)+' créneau'+(smaller>1?'x':'')+' moins actif'+(smaller>1?'s':''),fmt(smaller)+' quieter minute'+(smaller===1?'':'s'),'有 '+fmt(smaller)+' 个时刻的推文更少'):L('Minimum de la journée','Lowest count of the day','全天最低');
+ const same=L(fmt(tied)+' avec ce total',fmt(tied)+' minute'+(tied===1?'':'s')+' with this count','共有 '+fmt(tied)+' 个时刻的推文数相同');
+ return '<div class="row wrapline"><input id="at" aria-label="'+L('Minute à rechercher','Find a minute','选择时间')+'" type="time" value="'+isoTime(currentMinute)+'" step="60"><strong>'+amount(n)+'</strong>'+(n?b(L('Relire ↗','Read tweets ↗','查看推文 ↗'),'minute',currentMinute,'plain'):'')+'</div>'+note(lower+' · '+same);
+}
+function minuteDetails(){
+ const a=stats.minutes,known=a.filter(v=>v>0),min=Math.min(...known),max=Math.max(...a);
+ return [[0,L('Minutes sans tweet','Minutes with no tweets','未发过推文的时刻')],[min,L('Minimum hors zéros','Lowest nonzero count','最低非零记录')],[max,L('Maximum','Highest count','最高记录')]].map(([n,title])=>{
+  const ix=seq(1440).filter(i=>a[i]===n);
+  const detail=L(fmt(ix.length)+' créneau'+(ix.length>1?'x':'')+' à '+amount(n),fmt(ix.length)+' minute'+(ix.length===1?'':'s')+' with '+amount(n)+(ix.length===1?'':' each'),fmt(ix.length)+' 个时刻，每个时刻 '+amount(n));
+  return '<details><summary>'+title+' · '+detail+'</summary><div class="pillbox">'+ix.map(i=>b(mm(i),'minutePick',i,'')).join('')+'</div></details>';
+ }).join('');
+}
+function minuteMilestones(){
+ const seen=new Set(),first=[];
+ for(const r of rows){
+  if(seen.has(r.minute))continue;
+  seen.add(r.minute);first.push(r);
+  if(seen.size===1440)break;
+ }
+ const last=first.at(-1),missing=1440-first.length;
+ const milestones=[.25,.5,.75,.9,.95,.99,1].map(q=>{
+  const n=Math.ceil(q*1440),r=first[n-1];
+  return '<tr><td>'+pct(q)+'</td><td>'+fmt(n)+'</td><td>'+(r?b(stamp(r)+' ↗','firstMinute',r.minute,'plain'):L('À atteindre','Not yet reached','尚未达到'))+'</td></tr>';
+ }).join('');
+ let longest=0,run=0,end=-1;
+ for(let i=0;i<2880;i++){
+  run=seen.has(i%1440)?0:run+1;
+  if(run>longest){longest=run;end=i}
+ }
+ const startTime=longest?mm((end-longest+1)%1440):'',endTime=longest?mm(end%1440):'';
+ const gap=longest?L('Le plus long intervalle sans tweet couvre <b>'+fmt(longest)+' minute'+(longest>1?'s':'')+'</b>, '+(longest===1?'à '+endTime:'de '+startTime+' à '+endTime+' inclus')+'.','Your longest quiet stretch spans <b>'+fmt(longest)+' minute'+(longest===1?'':'s')+'</b>, '+(longest===1?'at '+endTime:'from '+startTime+' through '+endTime)+'.','你从未发过推文的最长时段为 <b>'+fmt(longest)+' 分钟</b>，'+(longest===1?'在 '+endTime:'从 '+startTime+' 到 '+endTime+'（含）')+'。'):L('Tu as déjà tweeté à chacune des 1 440 minutes.','You’ve tweeted at all 1,440 minutes of the day.','一天中的 1,440 个时刻，你都发过推文。');
+ const link=b(mm(last.minute)+' ↗','firstMinute',last.minute,'plain');
+ const newest=L('Le dernier créneau découvert est '+link+', le '+fr(last.day)+'.','The latest minute you added was '+link+' on '+fr(last.day)+'.','最近新增的时刻是 '+link+'，首次发推日期为 '+fr(last.day)+'。');
+ const coverage=L(fmt(first.length)+' minutes couvertes sur 1 440 · '+fmt(missing)+' à découvrir',fmt(first.length)+' of 1,440 minutes covered · '+fmt(missing)+' left','已覆盖 '+fmt(first.length)+' / 1,440 分钟 · 还剩 '+fmt(missing)+' 分钟');
+ return panel(head(L('Combien de minutes as-tu couvertes ?','How many minutes have you covered?','你在哪些时刻发过推文？'),L('Chaque minute de la journée compte à sa première apparition dans la sélection.','Each clock minute counts once, when it first appears in your selection.','对当前筛选结果，一天中的每个时刻只在首次发推时计入一次。'))+
+ '<div class="grid"><div><p>'+newest+'</p><p class="spaced">'+gap+'</p><div style="width:100%;height:10px;border-radius:20px;overflow:hidden;background:var(--faint);margin:22px 0 6px"><div style="background:var(--accent);height:100%;width:'+100*first.length/1440+'%"></div></div>'+note(coverage)+'</div><div class="scroll"><table><thead><tr><th>'+L('Seuil','Milestone','覆盖率')+'</th><th>'+L('Minutes','Minutes','分钟数')+'</th><th>'+L('Première fois','First reached','首次达到时间')+'</th></tr></thead><tbody>'+milestones+'</tbody></table></div></div>');
+}
+
+function timeView(){
+ const s=stats,a=s.minutes,h=peakIndex(s.hours),m=peakIndex(a),pos=a.filter(x=>x>0),low=Math.min(...pos),lowIx=a.indexOf(low);
+ const bars=s.hours.map((n,i)=>'<button'+action('hour',i)+' class="'+(h===i?'hot':'')+'" data-tip="'+labelHour(i)+' · '+amount(n)+'" aria-label="'+labelHour(i)+' · '+amount(n)+'"><i style="height:'+(n/s.hours[h]*83)+'%"></i>'+pad(i)+'</button>').join('');
+ const lowCount=pos.filter(x=>x===low).length,active=dows[peakIndex(s.dows)],share=pct(Math.max(...s.dows)/s.n);
+ const weekday=L('Le '+active.toLowerCase()+' concentre '+share+' des tweets de la sélection.',active+' accounts for '+share+' of the selected tweets.','所选推文中有 '+share+' 发布于'+active+'。');
+ return grid(card(L('Heure préférée','Busiest hour','最活跃的时段'),labelHour(h),amount(s.hours[h])+' · '+pct(s.hours[h]/s.n),'hour',h)+card(L('Minute de pointe','Busiest minute','最活跃的时刻'),mm(m),amount(a[m])+L(' à cette minute',' at this minute',''),'minute',m)+card(L('Minutes sans tweet','Minutes with no tweets','未发过推文的分钟数'),fmt(1440-pos.length),L(pct(pos.length/1440)+' des 1 440 minutes couvertes',pct(pos.length/1440)+' of 1,440 minutes covered','全天 1,440 分钟已覆盖 '+pct(pos.length/1440)),'rare')+card(L('Minimum hors zéros','Lowest nonzero count','最低非零记录'),mm(lowIx),amount(low)+' · '+fmt(lowCount)+L(' créneau'+(lowCount>1?'x':''),' minute'+(lowCount===1?'':'s'),' 个时刻'),'minute',lowIx),true)+
+ panel(head(L('Les 1 440 minutes','All 1,440 minutes','全天 1,440 分钟'),L('Choisis une heure ou clique sur une case. Les dates sont regroupées à la minute près.','Enter a time or click a cell. Each minute combines all selected dates.','输入时间或点击方格。每个时刻汇总了所选日期内的推文。'),'<div id="probe">'+minuteInfo()+'</div>')+heatmap(true)+'<div id="rare">'+minuteDetails()+'</div>')+minuteMilestones()+
+ panel(head(L('À quelle heure écris-tu ?','When do you tweet?','你通常几点发推？'),L('Les heures vont de 00 à 23 dans le fuseau '+esc(zone)+'.','Hours run from 00 to 23 in '+esc(zone)+' time.','按 '+esc(zone)+' 时区显示 00 至 23 时。'))+'<div class="scroll"><div class="bars">'+bars+'</div></div>')+
+ panel(head(L('Jour de la semaine × heure','Day of week × hour','星期 × 小时'),weekday)+heatmap(false));
+}
+function pickMinute(n){
+ if(!Number.isInteger(n)||n<0||n>1439)return;
+ currentMinute=n;
+ for(const el of document.querySelectorAll('.mins .marked'))el.classList.remove('marked');
+ const c=document.querySelector('.mins [data-key="'+n+'"][data-act="minutePick"]');c?.classList.add('marked');
+ $('probe').innerHTML=minuteInfo();
+}
+
+
+function duration(ms){
+ const s=Math.floor(ms/1000);
+ return (s>=86400?fmt(Math.floor(s/86400))+L(' j ',' d ',' 天 '):'')+(s>=3600?Math.floor(s/3600)%24+L(' h ',' h ',' 小时 '):'')+(s>=60?Math.floor(s/60)%60+L(' min',' min',' 分钟'):s+L(' s',' s',' 秒'));
+}
+function recordWeek(k){return L('S','W','第 ')+k.slice(-2)+L('','',' 周')+' · '+weekLabel(k)}
+function records(){
+ const s=stats;
+ const periodTop=(what,label,map,cb)=>panel(head(label,L('Les dix périodes les plus actives.','Your ten busiest periods.','发推最频繁的十个时段。'))+rankList(Object.entries(map).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([key,count])=>({key,count,title:cb(key)})),what));
+ const t=s.streak,g=s.silence;
+ const peak=(title,k)=>card(title,fmt(s[k].count),stamp(s[k].start)+' → '+stamp(s[k].end),'range',k);
+ return grid(card(L('Jours consécutifs','Longest streak in days','最长连续发推天数'),fmt(t.count),fr(t.start)+' → '+fr(t.end),'streak')+
+ card(L('Plus longue pause','Longest break','最长间隔'),g?duration(g.ms):L('n.d.','N/A','暂无数据'),g?stamp(g.start)+' → '+stamp(g.end):L('Deux tweets sont nécessaires','At least two tweets needed','至少需要两条推文'),g?'pause':'')+
+ card(L('Mois record','Busiest month','发推最多的月份'),fmt(s.topMonth.count),frMonth(s.topMonth.key),'month',s.topMonth.key)+
+ card(L('Année record','Busiest year','发推最多的年份'),fmt(s.topYear.count),s.topYear.key,'year',s.topYear.key),true)+
+ panel(head(L('Les pics d’activité','Peak activity','发推高峰'),L('Ces fenêtres glissantes peuvent traverser minuit et le dimanche soir. Les dates indiquent le premier et le dernier tweet du pic.','These rolling windows can cross midnight or span two calendar weeks. The timestamps show the first and last tweets in each peak.','滚动时间窗口可以跨天或跨周。下方显示每个高峰期第一条和最后一条推文的发布时间。'))+
+ grid(peak(L('En 60 minutes','In 60 minutes','60 分钟内'),'peak60')+peak(L('En 24 heures','In 24 hours','24 小时内'),'peak24')+peak(L('En 7 jours','In 7 days','7 天内'),'peak7')+card(L('Jours actifs','Active days','活跃天数占比'),pct(s.activeDays/s.spanDays),fmt(s.activeDays)+L(' jours sur ',' of ',' 天，共 ')+fmt(s.spanDays)+L(' entre le premier et le dernier tweet',' days from first to last tweet',' 天（从首条到末条推文）')),true))+
+ grid(periodTop('day',L('Journées','Days','按日'),s.days,fr)+periodTop('week',L('Semaines ISO','ISO weeks','按 ISO 周'),s.weeks,recordWeek))+
+ grid(periodTop('month',L('Mois','Months','按月'),s.months,frMonth)+panel(head(L('Premier et dernier tweet','First and last tweets','首条和末条推文'),L('Dans la sélection en cours.','In the current selection.','仅限当前筛选范围。'))+entry(rows[0])+(s.n>1?entry(rows.at(-1)):'') ));
+}
+function entry(r,i){
+ const external=demo?'':'<a href="https://x.com/i/status/'+encodeURIComponent(r.id)+'" target="_blank" rel="noopener noreferrer">'+L('Voir sur X','View on X','在 X 上查看')+' ↗</a>';
+ const counter=(n,unit,zhUnit)=>fmt(n)+L(' '+unit+(n===1?'':'s'),' '+unit+(n===1?'':'s'),' '+zhUnit);
+ return '<article class="entry"><div class="row wrapline">'+(i?'<strong class="accent">'+fmt(i).padStart(2,'0')+'</strong>':'')+'<span class="muted">'+stamp(r)+'</span><span class="badge">'+tweetKind[r.kind]+'</span>'+(r.media?'<span class="badge">'+L('Média','Media','媒体')+'</span>':'')+(r.link?'<span class="badge">'+L('Lien','Link','链接')+'</span>':'')+'</div><p>'+esc(r.text||L('[Texte absent de l’archive]','[Text missing from the archive]','[存档中缺少正文]'))+'</p><div class="value">'+(r.kind==='rt'?'<small>'+L('Retweet effectué','Retweeted by you','你转发的推文')+'</small>':'<span>'+icon('likes')+counter(r.likes,'like','次点赞')+'</span><span>'+icon('rts')+counter(r.rts,'retweet','次转发')+'</span>')+'<div class="grow"></div>'+external+'</div></article>';
+}
+function leaders(k){
+ return rows.filter(r=>r.kind!=='rt'&&r[k]!=null).sort((a,b)=>b[k]-a[k]||a.t-b.t);
+}
+function formatStats(){
+ const author=rows.filter(r=>r.kind!=='rt'),groups=[[L('Publications hors réponses','Posts excluding replies','非回复推文'),r=>r.kind==='post'],[L('Réponses','Replies','回复'),r=>r.kind==='reply'],[L('Avec média','With media','含媒体'),r=>r.media],[L('Sans média','Without media','不含媒体'),r=>!r.media],[L('Avec lien','With links','含链接'),r=>r.link],[L('Sans lien','Without links','不含链接'),r=>!r.link]];
+ const med=(rs,k)=>{const a=rs.map(r=>r[k]).filter(Number.isFinite).sort((a,b)=>a-b),n=a.length;return n?fmt((a[Math.floor(n/2)]+a[Math.floor((n-1)/2)])/2):L('n.d.','N/A','暂无数据')};
+ const headers=L(['Format','Tweets','Likes médians','Retweets médians'],['Format','Tweets','Median likes','Median retweets'],['形式','推文数','点赞数中位数','转发数中位数']);
+ return panel(head(L('Réactions par format','Engagement by format','不同形式的互动情况'),L('Les catégories peuvent se recouper. Chaque médiane porte sur les compteurs disponibles.','Categories can overlap. Medians use only available counts.','类别可能重叠。计算中位数时只采用有记录的数据。'))+'<div class="scroll"><table><thead><tr>'+headers.map(title=>'<th>'+title+'</th>').join('')+'</tr></thead><tbody>'+groups.map(([name,filter])=>{
+  const rs=author.filter(filter);return '<tr><td>'+name+'</td><td>'+fmt(rs.length)+'</td><td>'+med(rs,'likes')+'</td><td>'+med(rs,'rts')+'</td></tr>';
+ }).join('')+'</tbody></table></div>');
+}
+function impact(){
+ const s=stats;
+ if(!s.authored)return panel(head(L('Aucun tweet écrit par toi dans cette sélection','This selection contains only retweets','当前筛选范围内只有转发的推文'),L('Les retweets effectués sont exclus des calculs de réactions.','Engagement counts exclude tweets you retweeted.','互动统计不包括你转发的推文。'))+b(L('Tout afficher','Show all','显示全部'),'reset'));
+ const likes=L('Likes','Likes','点赞'),rts=L('Retweets','Retweets','转发');
+ const info=(key,name)=>card(L(name+' reçus',name+' received','收到的'+name),fmt(s[key].total),fmt(s[key].known)+L(' compteurs connus · ',' counts available · ',' 条有数据 · ')+fmt(s[key].missing)+L(' absents',' missing',' 条缺失'),'winner',key,key)+card(L('Médiane par tweet','Median per tweet','每条推文的中位数'),fmt(s[key].median),name.toLowerCase()+' · '+(s[key].total===null?L('moyenne indisponible','average unavailable','暂无平均值'):L('moyenne de ','average ','平均 ')+fmt(s[key].total/s[key].known)));
+ const tg=(list,prefix)=>list.map(r=>({...r,title:prefix+r.key}));
+ const a=leaders(rank),name=(rank==='likes'?likes:rts).toLowerCase(),n=fmt(Math.ceil(a.length/100)),share=pct(s[rank].topShare);
+ const shareText=s[rank].topShare==null?L('Tous les compteurs disponibles valent zéro.','All recorded counts are zero.','有记录的计数均为零。'):L('Le premier 1 % du classement ('+n+' tweet'+(a.length>100?'s':'')+', arrondi au supérieur) concentre '+share+' des '+name+' connus.','The top 1% ('+n+' tweet'+(a.length>100?'s':'')+', rounded up) accounts for '+share+' of recorded '+name+'.','排名前 1% 的推文（向上取整，共 '+n+' 条）占已记录'+name+'总数的 '+share+'。');
+ return grid(info('likes',likes)+info('rts',rts),true)+
+ panel(head(L('Tes tweets les mieux classés','Your top tweets','热门推文'),L('Tes tweets et réponses dans la sélection · '+amount(s.authored)+'. Les compteurs datent de l’archive.','Based on '+amount(s.authored)+' you wrote, including replies. Counts reflect the archive date.','共计 '+amount(s.authored)+'，包括你写的回复。计数以导出存档时的数据为准。'),seg([['likes',likes],['rts',rts]],rank,'rank'))+
+ (a.length?'<div class="notice" style="margin:0 0 15px">'+shareText+'</div>'+a.slice(0,10).map((r,i)=>entry(r,i+1)).join('')+(a.length>10?b(L('Tout le classement','Full ranking','完整排名'),'winner',rank):''):note(L('Aucun compteur de '+name+' disponible.','No '+name+' data available.','暂无'+name+'数据。'))))+
+ formatStats()+grid(panel(head(L('À qui réponds-tu ?','Who do you reply to?','你最常回复谁？'),fmt(s.replies.length)+L(' destinataires identifiables dans les réponses.',' distinct accounts identified in your replies.',' 个可识别的回复对象。'))+rankList(tg(s.replies,'@'),'to'))+panel(head(L('Tes hashtags','Your hashtags','你的话题标签'),fmt(s.tags.length)+L(' hashtags distincts, comptés une fois par tweet.',' distinct hashtags, each counted once per tweet.',' 个不同的话题标签，同一条推文中的相同标签只计一次。'))+rankList(tg(s.tags,'#'),'tag')));
+}
+function yearsView(){
+ const ys=evolution(rows).reverse();
+ const labels=L(['Tweets','Jours actifs','Par jour actif','Répartition','Publications','Réponses','Retweets'],['Tweets','Active days','Per active day','Breakdown','Posts','Replies','Retweets'],['推文数','活跃天数','活跃日均发推数','构成','发帖','回复','转发']);
+ const ratio=r=>'<div class="ratio" data-tip="'+['post','reply','rt'].map((k,i)=>labels[i+4]+' '+fmt(r[k])).join(' · ')+'">'+['post','reply','rt'].map(k=>'<i style="width:'+100*r[k]/r.n+'%"></i>').join('')+'</div>';
+ const table=(labels,make)=>'<div class="scroll"><table><thead><tr><th>'+L('Année','Year','年份')+'</th>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+ys.map(r=>'<tr><td>'+b(r.year+' ↗','year',r.year,'plain')+'</td>'+make(r).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ return panel(head(L('Comment évolue ton usage ?','How has your activity changed?','你的使用习惯有何变化？'),L('Chaque ligne couvre les dates disponibles de l’année. Les premières et dernières années peuvent être partielles.','Each row covers the available dates for that year. The first and last years may be incomplete.','每一行只涵盖当年有记录的日期。最早和最近一年的数据可能不完整。'))+
+ table(labels,r=>[fmt(r.n),fmt(r.activeDays),fmt(r.n/r.activeDays),ratio(r),pct(r.post/r.n),pct(r.reply/r.n),pct(r.rt/r.n)])+
+ '<div class="legend"><i style="--s:10px;--bg:var(--ink)"></i>'+labels[4]+' <i style="--s:10px;--bg:#ef7447"></i>'+labels[5]+' <i style="--s:10px;--bg:#a7c7c1"></i>'+L('Retweets effectués','Retweets by you','你转发的推文')+'</div>')+
+ panel(head(L('Tes habitudes par année','Your habits by year','历年发推习惯'),L('La nuit va de minuit à 5 h 59. Les médianes excluent les retweets effectués. La longueur inclut les liens et les mentions.','Night covers 00:00 through 05:59. Medians exclude retweets you made. Length includes links and mentions.','夜间指 00:00 至 05:59。中位数不计入你转发的推文。长度包括链接和提及的账号。'))+
+ table(L(['Heure de pointe','La nuit','Le week-end','Destinataires','Longueur médiane','Likes médians'],['Peak hour','At night','Weekends','Accounts replied to','Median length','Median likes'],['高峰时段','夜间占比','周末占比','回复对象数','长度中位数','点赞数中位数']),r=>[labelHour(r.peakHour),pct(r.night/r.n),pct(r.weekend/r.n),fmt(r.distinctRecipients),fmt(r.medianLength)+(r.medianLength==null?'':L(' car.',' chars',' 字符')),fmt(r.medianLikes)]));
+}
+function paginated(list,p,local=false){
+ const max=Math.max(1,Math.ceil(list.length/PAGE)),a=local?'dp':'page';
+ const pageLabel=L('Page '+fmt(p+1)+' sur '+fmt(max),'Page '+fmt(p+1)+' of '+fmt(max),'第 '+fmt(p+1)+' 页，共 '+fmt(max)+' 页');
+ const block='<div class="row wrapline"><button class="bordered" aria-label="'+L('Page précédente','Previous page','上一页')+'"'+action(a,p-1)+(p===0?' disabled':'')+'>←</button><span class="muted">'+pageLabel+'</span><button class="bordered" aria-label="'+L('Page suivante','Next page','下一页')+'"'+action(a,p+1)+(p+1>=max?' disabled':'')+'>→</button></div>';
+ return '<div class="panelhead"><strong>'+amount(list.length)+'</strong>'+(list.length>PAGE?block:'')+(local&&list.length?b('CSV ↓','detailCsv'):'')+'</div><div class="entries">'+list.slice(p*PAGE,p*PAGE+PAGE).map(r=>entry(r)).join('')+'</div>'+(list.length>PAGE?block:'');
+}
+function explore(){
+ const list=sort==='new'?rows.slice().reverse():sort==='old'?rows:leaders(sort);
+ return panel(head(L('Parcourir la sélection','Browse tweets','浏览筛选结果'),sort==='likes'||sort==='rts'?L('Classement des tweets écrits par toi dont le compteur est disponible.','Only tweets you wrote with a recorded count appear in this ranking.','仅对有计数记录、由你撰写的推文进行排名。'):L('Les filtres du haut s’appliquent à toutes les vues.','The filters above apply to all views.','上方的筛选条件适用于所有视图。'),seg([['new',L('Récents','Newest','最新')],['old',L('Anciens','Oldest','最早')],['likes',L('Likes','Likes','点赞')],['rts',L('Retweets','Retweets','转发')]],sort,'sort'))+paginated(list,page));
+}
+function drill(a,k){
+ const s=stats;
+ let title='',list;
+ const select=(label,fn)=>{title=label;list=rows.filter(fn)};
+ switch(a){
+  case 'year':select(k,r=>r.year===+k);break;
+  case 'isoYear':select(L('Année ISO ','ISO year ','ISO 年份 ')+k,r=>r.week.startsWith(k+'-'));break;
+  case 'month':select(frMonth(k),r=>r.month===k);break;
+  case 'week':select(recordWeek(k),r=>r.week===k);break;
+  case 'day':select(fr(k),r=>r.day===k);break;
+  case 'hour':select(mm(+k*60)+L(' à ',' to ',' 至 ')+mm(+k*60+59),r=>r.hour===+k);break;
+  case 'firstMinute':title=L('Première fois à ','First tweet at ','首次在 ')+mm(+k)+L('','',' 发推');list=[rows.find(r=>r.minute===+k)];break;
+  case 'minute':select(mm(+k),r=>r.minute===+k);break;
+  case 'dow':select(dows[k],r=>r.dow===+k);break;
+  case 'slot':select(dows[Math.floor(+k/24)]+' · '+labelHour(+k%24),r=>r.dow*24+r.hour===+k);break;
+  case 'kind':select(tweetKind[k],r=>r.kind===k);break;
+  case 'tag':select('#'+k,r=>r.kind!=='rt'&&r.tags.some(t=>t.trim().replace(/^#/,'').normalize('NFC').toLowerCase()===k));break;
+  case 'to':select(L('Réponses à @','Replies to @','回复 @')+k,r=>r.kind==='reply'&&r.to.trim().normalize('NFC').toLowerCase()===k);break;
+  case 'range':select(({peak60:L('60 minutes','60 minutes','60 分钟'),peak24:L('24 heures','24 hours','24 小时'),peak7:L('7 jours','7 days','7 天')})[k]+L(' · pic',' · peak',' · 高峰期'),r=>r.t>=s[k].start.t&&r.t<=s[k].end.t);break;
+  case 'winner':title=k==='likes'?L('Classement par likes reçus','Most liked tweets','按收到的点赞数排名'):L('Classement par retweets reçus','Most retweeted tweets','按被转发次数排名');list=leaders(k);break;
+  case 'streak':select(L('Jours consécutifs','Longest streak','最长连续发推期'),r=>r.day>=s.streak.start&&r.day<=s.streak.end);break;
+  case 'pause':title=L('Avant et après la pause','Before and after the break','间隔前后的推文');list=[s.silence.start,s.silence.end];break;
+  default:return;
+ }
+ detail={title,list};show(title,paginated(list,0,true));
+}
+
+function help(){
+ const instructions=L([
+  'Ouvre le dossier <code>data</code> dans ton archive Twitter ou X décompressée.',
+  'Sélectionne le dossier entier ou choisis <code>tweets.js</code> avec toutes les parties disponibles, dont <code>tweets-part1.js</code> et <code>tweets-part2.js</code>. Le nom <code>tweet.js</code> fonctionne aussi.',
+  'Tu peux ouvrir le ZIP d’origine directement. Si ton navigateur ne le lit pas, décompresse le fichier et sélectionne les fichiers de tweets.',
+  'Ton navigateur peut te demander de confirmer l’import. Les tweets restent sur ton appareil et Fréquence ignore les fichiers de messages privés.'
+ ],[
+  'Open the <code>data</code> folder in your unzipped Twitter or X archive.',
+  'Choose the whole folder, or select <code>tweets.js</code> along with all available parts, including <code>tweets-part1.js</code> and <code>tweets-part2.js</code>. The name <code>tweet.js</code> also works.',
+  'You can open the original ZIP directly. If your browser cannot read it, unzip the archive and select the tweet files.',
+  'Your browser may ask you to confirm the import. Your tweets stay on your device. Fréquence skips direct message files.'
+ ],[
+  '解压 Twitter 或 X 存档，打开其中的 <code>data</code> 文件夹。',
+  '可以选择整个文件夹，也可以同时选中 <code>tweets.js</code> 和所有分卷文件，例如 <code>tweets-part1.js</code> 和 <code>tweets-part2.js</code>。文件名为 <code>tweet.js</code> 也可以。',
+  '你还可以直接打开原始 ZIP 文件。如果浏览器无法读取，请先解压，再选择推文文件。',
+  '浏览器可能会要求你确认导入。推文始终保留在你的设备上，Fréquence 会跳过私信文件。'
+ ]);
+ show(L('Où sont mes tweets ?','Where are my tweets?','在哪里可以找到我的推文？'),instructions.map(t=>'<p>'+t+'</p>').join('')+'<div class="row wrapline">'+b(L('Choisir le dossier','Choose folder','选择文件夹'),'folder','','primary')+b(L('Ouvrir des fichiers','Open files','打开文件'),'files')+'</div>');
+}
+function how(){
+ const sections=L([
+  ['Le total','Chaque identifiant de tweet compte une fois, réponses et retweets effectués compris. Le filtre des tweets que tu as écrits couvre tes publications et tes réponses, y compris les citations avec commentaire. Fréquence reconnaît un retweet grâce aux champs de l’archive ou au préfixe « RT @compte: ». Une copie manuelle de ce préfixe peut fausser le tri.'],
+  ['Les horaires','Paris est le fuseau par défaut. Tu peux choisir Pékin, UTC ou le fuseau de ton appareil. Lors du passage à l’heure d’hiver, les deux occurrences d’une minute alimentent la même case. Celle de 05 h 17 regroupe les tweets de 05 h 17 min 00 s à 05 h 17 min 59 s pour toutes les dates sélectionnées. La carte fonctionne ainsi pour chacune des 1 440 minutes. Les durées et les fenêtres glissantes utilisent le temps écoulé.'],
+  ['Les records','Une semaine ISO va du lundi au dimanche et appartient à l’année de son jeudi. Les totaux annuels de la vue hebdomadaire peuvent donc différer des totaux par année civile. La grille couvre au moins vingt ans jusqu’au dernier tweet de la sélection, y compris les éventuelles années avant la création du compte. Le filtre d’année porte sur l’année civile.',
+  'Chaque fenêtre glissante commence à un tweet et exclut la borne finale. En cas d’égalité, le premier record chronologique apparaît. Une journée active contient au moins un tweet dans la sélection. La plus longue pause correspond au plus grand écart entre deux tweets successifs. Les filtres s’appliquent à tous ces calculs.'],
+  ['Likes et retweets reçus','Les compteurs datent de l’export. Les classements des réactions excluent les retweets que tu as effectués. Un compteur manquant est indiqué comme indisponible. Zéro est une valeur connue. Pour calculer la part du premier 1 %, Fréquence arrondit à l’entier supérieur 1 % du nombre de tweets dont le compteur est connu.',
+  'Ces calculs ignorent le nombre d’impressions et celui des abonnés au moment de publier chaque tweet. Un écart entre deux formats ne permet pas de déduire un lien de cause à effet.'],
+  ['Confidentialité','Fréquence analyse uniquement les fichiers de tweets sélectionnés. Les tweets absents de ces fichiers, les messages privés et le contenu des médias restent hors de l’analyse. Les fichiers peuvent contenir une version abrégée des tweets longs. Les liens vers X s’ouvrent à ta demande. La fermeture de l’onglet libère les données en mémoire.']
+ ],[
+  ['What counts as a tweet?','Each unique tweet ID counts once, including replies and retweets you made. The filter for tweets you wrote includes posts and replies, including quote tweets with your comments. Fréquence identifies retweets by archive fields or the prefix “RT @user:”. Typing that prefix yourself can cause a misclassification.'],
+  ['Time of day','Paris is the default time zone. You can switch to Beijing, UTC or your device’s time zone. When clocks go back, both occurrences of a minute count towards the same cell. The 05:17 cell includes tweets from 05:17:00 through 05:17:59 on every selected date. This applies to all 1,440 minutes. Durations and rolling windows use elapsed time.'],
+  ['Records','An ISO week runs from Monday to Sunday and belongs to the year of its Thursday. Annual totals in the weekly view can therefore differ from calendar year totals. The grid covers at least twenty years up to the last selected tweet and may show years before the account existed. The year filter uses calendar years.',
+  'Each rolling window starts at a tweet and excludes its ending instant. The earliest record wins a tie. An active day has at least one selected tweet. The longest break is the largest gap between consecutive tweets. All calculations use the current filters.'],
+  ['Likes and retweets received','Counts come from the archive export. Engagement rankings exclude retweets you made. A missing count appears as unavailable. Zero is a known value. For the top 1% share, Fréquence takes 1% of tweets with a known count and rounds the number of tweets up.',
+  'These calculations do not account for impressions or your follower count when each tweet was posted. Differences between formats cannot establish cause and effect.'],
+  ['Privacy','Fréquence analyses only the selected tweet files. It excludes tweets missing from those files, direct messages and media content. Long tweets may be truncated in the archive. Links to X open only when you follow them. Closing the tab releases the data in memory.']
+ ],[
+  ['推文总数','每个推文 ID 只计一次，包含回复和你转发的推文。筛选自己撰写的推文时，结果包括发帖和回复，也包含带评论的引用推文。Fréquence 根据存档字段或“RT @用户名:”前缀识别转发。手动输入此前缀可能导致误判。'],
+  ['时间与时区','默认采用巴黎时间，也可以选择北京时间、UTC 或设备所在时区。夏令时结束后，同一分钟出现两次，两次的推文都计入同一格。05:17 这一格汇总所选日期中 05:17:00 至 05:17:59 发布的推文。全天 1,440 分钟均按此方法统计。时长和滑动窗口按实际经过的时间计算。'],
+  ['活动纪录','ISO 周从周一开始，到周日结束，按周四所在的年份归类。因此，按周查看时，每年的总数可能与自然年的总数不同。图表从所选的最后一条推文往前展示至少 20 年，可能包含账号创建前的年份。年份筛选使用自然年。','每个滑动窗口从某条推文的发布时间开始，不含结束时刻。纪录并列时显示最早的一次。当天至少有一条符合筛选条件的推文，就算一个活跃日。最长间隔是相邻两条推文之间最长的时间。所有计算均以当前筛选结果为准。'],
+  ['收到的点赞和转发','统计数据来自导出存档时的记录。互动排名排除你转发的推文。计数缺失时显示为不可用，零则视为有效值。计算排名前 1% 的推文所占份额时，先取有相应计数的推文数的 1%，再向上取整。','统计时未考虑推文的展示次数及发布时的粉丝数量。不同内容形式之间的差异无法证明因果关系。'],
+  ['隐私','Fréquence 仅分析所选的推文文件，不包含文件中缺失的推文、私信和媒体内容。存档中的长推文可能不完整。只有点击相应链接时才会打开 X。关闭标签页后，内存中的数据会被释放。']
+ ]);
+ show(L('Comment lire les chiffres ?','How to read the numbers','如何解读统计结果？'),sections.map(([title,...ps])=>'<h3>'+title+'</h3>'+ps.map(t=>'<p>'+t+'</p>').join('')).join('')+b(L('Où sont mes tweets ?','Where are my tweets?','在哪里可以找到我的推文？'),'help'));
+}
+function audit(){
+ const labels=L(
+  ['Lignes lues','Identifiants en double','Lignes écartées','Tweets conservés','Tweets dans la sélection','Likes manquants parmi tes tweets','Retweets reçus non renseignés'],
+  ['Records read','Duplicate IDs','Invalid records','Tweets retained','Selected tweets','Your tweets missing like counts','Your tweets missing retweet counts'],
+  ['读取记录数','重复 ID 数','无效记录数','保留推文数','筛选后的推文数','缺少点赞数的自写推文','缺少转发数的自写推文']);
+ const counts=[report.raw,report.duplicates,report.invalid,all.length,rows.length,stats.likes.missing,stats.rts.missing];
+ const range=fr(all[0].day)+' → '+fr(all.at(-1).day)+' ('+esc(zone)+')';
+ show(L('Contrôle de l’import','Import report','导入报告'),'<p>'+esc(report.files.join(' · '))+'</p>'+labels.map((label,i)=>'<div class="rowline split">'+label+'<strong>'+fmt(counts[i])+'</strong></div>').join('')+'<p class="spaced">'+range+'</p><p>'+L('Pour chaque identifiant, Fréquence conserve la première occurrence.','Fréquence keeps the first occurrence of each ID.','每个 ID 只保留首次出现的记录。')+'</p>'+report.warnings.map(x=>'<p>'+esc(x)+'</p>').join('')+note(L('Seuls les fichiers fournis sont contrôlés. Il faut l’inventaire complet de l’archive pour détecter une dernière partie manquante.','Only the supplied files are checked. Detecting a missing final part requires the full archive inventory.','仅检查所选文件。需要完整的存档目录才能判断最后一个分卷是否缺失。')));
+}
+function dates(){
+ const y=$('year').value;
+ show(L('Période incluse','Date range (inclusive)','日期范围（含首尾两天）'),'<div class="row wrapline"><label>'+L('Du','From','起始日期')+' <input type="date" id="from" value="'+esc(from||(y?y+'-01-01':''))+'"></label><label>'+L('au','To','结束日期')+' <input type="date" id="until" value="'+esc(until||(y?y+'-12-31':''))+'"></label></div><p class="spaced muted">'+L('Les dates suivent le fuseau sélectionné et remplacent le filtre d’année.','Dates use the selected time zone and replace the year filter.','日期使用所选时区，并替换年份筛选条件。')+'</p><div id="dError" class="accent"></div><div class="row wrapline">'+b(L('Appliquer','Apply','应用'),'setDates','','primary')+b(L('Toute la période','All dates','全部日期'),'unsetDates')+'</div>');
+}
+function save(parts,filename,type){
+ const url=URL.createObjectURL(new Blob(parts,{type})),a=document.createElement('a');a.href=url;a.download=(demo?'DEMO-':'')+filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),40000);
+}
+function csv(filename,headers,items){
+ const line=row=>row.map(x=>{let s=String(x??'');if(typeof x==='string'&&(/^\s*[=+@-]/.test(s)||/^\d{15,}$/.test(s)))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}).join(';')+'\r\n';
+ const parts=['\ufeff',line(headers)];let part='';
+ for(const r of items){part+=line(r);if(part.length>1000000){parts.push(part);part=''}}
+ parts.push(part);save(parts,filename+'.csv','text/csv;charset=utf-8');
+}
+function tweetCsv(list){
+ function* stream(){for(const r of list)yield [r.id,new Date(r.t).toISOString(),r.day,isoTime(r.minute),zone,r.week,tweetKind[r.kind],r.text,r.kind==='rt'?null:r.likes,r.kind==='rt'?null:r.rts,r.to,r.tags.join(' '),+r.media,+r.link,r.lang]}
+ csv(L('tweets','tweets','推文'),L(
+ ['id_texte','date_utc','jour','heure','fuseau','semaine_iso','type','texte','likes_recus','retweets_recus','reponse_a','hashtags','media','lien','langue'],
+ ['id_text','date_utc','day','time','time_zone','iso_week','type','text','likes_received','retweets_received','reply_to','hashtags','media','link','language'],
+ ['推文ID（文本）','UTC时间','日期','时间','时区','ISO周','类型','正文','收到的点赞','收到的转发','回复对象','话题标签','媒体','链接','语言']),stream());
+}
+function aggregate(){
+ const {tags,replies,...rest}=stats;
+ const data={donneesFictives:demo,fuseau:zone,selection:{type:$('type').value,annee:$('year').value,du:from,au:until,rechercheActive:!!$('query').value.trim()},debut:rows[0].day,fin:rows.at(-1).day,statistiques:rest,annees:evolution(rows)};
+ const json=JSON.stringify(data,(k,v)=>v?.t!=null&&v?.id?{day:v.day,minute:v.minute,likes:v.likes,rts:v.rts}:v,2);
+ save([json],L('indicateurs-twitter.json','twitter-metrics.json','推文统计.json'),'application/json');
+}
+function exportsMenu(){
+ if(timer){clearTimeout(timer);timer=null;apply()}
+ if(!rows.length)return;
+ const opt=(key,name,detail)=>'<button class="exportitem"'+action('save',key)+'>'+name+' ↓<small>'+detail+'</small></button>';
+ show(L('Exporter la sélection','Export selection','导出筛选结果'),'<p>'+amount(rows.length)+' · '+esc(zone)+(demo?' · '+L('Données fictives','Sample data','模拟数据'):'')+'</p>'+
+ opt('json',L('Indicateurs au format JSON','Metrics as JSON','统计指标（JSON）'),L('Comptages par date et par minute, records et statistiques annuelles. Le fichier exclut les textes, les identifiants et les noms de compte.','Counts by date and minute, records and yearly statistics. This file excludes tweet text, IDs and usernames.','按日期和分钟汇总的推文数量、活动纪录和年度统计，不含推文正文、ID 或用户名。'))+
+ opt('minutes',L('Les 1 440 minutes en CSV','All 1,440 minutes as CSV','全天 1,440 分钟（CSV）'),L('Une ligne par minute, y compris les minutes sans tweet.','One row per minute, including minutes with zero tweets.','每分钟一行，包括未发推的分钟。'))+
+ opt('days',L('Activité quotidienne en CSV','Daily activity as CSV','每日活动（CSV）'),L('Chaque date entre le premier et le dernier tweet de la sélection, y compris les jours sans tweet.','Every day from the first to the last selected tweet, including days with zero tweets.','从所选第一条推文到最后一条推文之间的每一天，包括未发推的日期。'))+
+ opt('tweets',L('Tweets de la sélection en CSV','Selected tweets as CSV','所选推文（CSV）'),L('Ce fichier contient les textes et identifiants. Conserve-le en lieu sûr.','Includes tweet text and IDs. Keep this file private.','文件包含推文正文和 ID，请妥善保管。'))+
+ opt('print',L('Imprimer la vue ou créer un PDF','Print this view or save as PDF','打印当前视图或另存为 PDF'),L('Utilise la commande d’impression du navigateur pour la vue affichée.','Opens your browser’s print dialog for the current view.','打开浏览器的打印对话框，打印当前视图。'))+
+ note(L('Les fichiers CSV utilisent le point-virgule et UTF-8. Une apostrophe protège les identifiants longs et les cellules que les tableurs pourraient interpréter comme des formules.','CSV files use UTF-8 and semicolon separators. A leading apostrophe protects long IDs and cells that a spreadsheet might treat as formulas.','CSV 文件使用 UTF-8 编码和分号分隔符。长 ID 和可能被电子表格识别为公式的单元格前会加上单引号。')));
+}
+function saveItem(k){
+ $('modal').close();
+ if(k==='json')aggregate();
+ if(k==='tweets')tweetCsv(rows);
+ if(k==='minutes')csv(L('minutes','minutes','每分钟统计'),L(['heure_locale','fuseau','tweets'],['local_time','time_zone','tweets'],['当地时间','时区','推文数']),stats.minutes.map((n,m)=>[isoTime(m),zone,n]));
+ if(k==='days')csv(L('jours','days','每日统计'),L(['date_locale','fuseau','tweets'],['local_date','time_zone','tweets'],['当地日期','时区','推文数']),seq(stats.spanDays).map(i=>{const day=new Date(Date.parse(rows[0].day)+86400000*i).toISOString().slice(0,10);return [day,zone,stats.days[day]||0]}));
+ if(k==='print')window.print();
+}
+$('modal').addEventListener('close',()=>{if(!$('modal').open){detail=null;$('dbody').replaceChildren()}});
+$('modal').onclick=e=>{if(e.target===$('modal')){const rect=e.target.getBoundingClientRect();if(e.clientX<rect.left||e.clientY<rect.top||e.clientX>rect.right||e.clientY>rect.bottom)$('modal').close()}};
+$('close').onclick=()=>$('modal').close();
+$('cancel').onclick=resetJob;$('loading').oncancel=resetJob;
+$('how').onclick=how;$('change').onclick=()=>show(L('Changer d’archive','Switch archive','切换存档'),'<p>'+L('Le prochain import remplacera les données de cet onglet. Tes fichiers sur le disque resteront intacts.','The next import will replace the data in this tab. The files on your device will stay intact.','下次导入将替换当前标签页中的数据。设备上的文件会保持原样。')+'</p><div class="row wrapline">'+b(L('Choisir le dossier','Choose folder','选择文件夹'),'folder','','primary')+b(L('Ouvrir des fichiers','Open files','打开文件'),'files')+b(L('Fermer l’archive','Close archive','关闭存档'),'unload','','plain')+'</div>');
+$('period').onclick=dates;$('export').onclick=exportsMenu;$('clear').onclick=resetFilters;
+$('type').onchange=apply;$('year').onchange=()=>{from=until='';apply()};
+$('query').oninput=()=>{clearTimeout(timer);timer=setTimeout(apply,220)};
+$('zone').onchange=()=>{zone=$('zone').value;const y=$('year').value;annotate(all,zone);yearsMenu();if(Array.from($('year').options).some(o=>o.value===y))$('year').value=y;apply()};
+for(const key of ['folder','files'])$(key).onchange=e=>{const files=Array.from(e.target.files);e.target.value='';loadFiles(files)};
+$('demo').onclick=()=>sample();
+document.addEventListener('dragover',e=>{e.preventDefault();if(!$('loading').open)document.body.classList.add('drag')});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
+document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drag');if(!$('loading').open)dropped(e.dataTransfer)});
+document.addEventListener('change',e=>{if(e.target.id==='at'&&e.target.value){const [h,m]=e.target.value.split(':').map(Number);pickMinute(h*60+m)}});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;const {act:a,key:k}=el.dataset;
+ switch(a){
+  case 'folder':case 'files':$(a).click();break;
+  case 'help':help();break;
+  case 'how':how();break;
+  case 'unload':clearArchive();break;
+  case 'audit':audit();break;
+  case 'reset':resetFilters();break;
+  case 'tab':tab=k;page=0;render();document.querySelector('#tabs .on').scrollIntoView({block:'nearest',inline:'nearest'});break;
+  case 'timeline':mode=k;render();break;
+  case 'rank':rank=k;render();break;
+  case 'sort':sort=k;page=0;render();break;
+  case 'page':page=+k;render();$('tabs').scrollIntoView({block:'start'});break;
+  case 'dp':show(detail.title,paginated(detail.list,+k,true));break;
+  case 'detailCsv':tweetCsv(detail.list);break;
+  case 'save':saveItem(k);break;
+  case 'minutePick':if(e.target.closest('.pillbox')){$('probe').scrollIntoView({block:'center'})}pickMinute(+k);break;
+  case 'rare':$('rare').querySelector('details').open=true;$('rare').scrollIntoView({block:'center'});break;
+  case 'setDates':case 'unsetDates':{
+   const l=a==='setDates'?$('from').value:'',r=a==='setDates'?$('until').value:'';
+   if(l&&r&&l>r){$('dError').textContent=L('La date de début doit précéder ou égaler la date de fin.','The start date must be on or before the end date.','起始日期不能晚于结束日期。');return}
+   from=l;until=r;$('year').value='';$('modal').close();apply();break;
+  }
+  default:drill(a,k);
+ }
+});
+function tooltip(e){
+ const el=e.target.closest('[data-tip]'),tt=$('tip');if(!el){tt.hidden=true;return}
+ const box=el.getBoundingClientRect(),x=e.clientX||box.left+box.width/2,y=e.clientY||box.top;
+ tt.textContent=el.dataset.tip;tt.hidden=false;tt.style.left=Math.max(7,Math.min(innerWidth-tt.offsetWidth-7,x+12))+'px';tt.style.top=(y<50?y+18:y-tt.offsetHeight-13)+'px';
+}
+document.addEventListener('pointermove',tooltip);document.addEventListener('focusin',tooltip);
+document.addEventListener('pointerleave',()=>$('tip').hidden=true);document.addEventListener('scroll',()=>$('tip').hidden=true,true);
+
+
+
+function clearArchive(){
+ clearTimeout(timer);
+ $('modal').close();
+ all=[];rows=[];report=stats=detail=null;demo=false;
+ $('home').hidden=false;$('app').hidden=true;$('change').hidden=true;
+ $('query').value='';$('year').replaceChildren();$('type').value='all';
+ from=until='';scope=false;
+ for(const id of ['content','tabs','label','total','footnote','warnBar','dbody','audit','tip','period'])$(id).replaceChildren();
+ $('tip').hidden=true;
+ updateUrl();scrollTo(0,0);
+}
+function updateUrl(){
+ if(location.protocol!=='http:'&&location.protocol!=='https:')return;
+ const url=new URL(location.href);
+ url.search='';url.searchParams.set('lang',lang);
+ if(demo)url.searchParams.set('demo','1');
+ try{history.replaceState(null,'',url)}catch{}
+}
+$('language').onchange=()=>{
+ const y=$('year').value;
+ lang=$('language').value;
+ setLabels();
+ clock();
+ if(all.length){
+  if(demo)sample(true);
+  updateReport();yearsMenu();$('year').value=y;apply();
+ }
+ updateUrl();
+};
+setLabels();
+clock();
+if(queryParams.get('demo')==='1')sample();
+
+</script>
+</body></html>

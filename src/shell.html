@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Have you tweeted at every minute of the day? Explore your Twitter / X archive offline with Fréquence.">
+<meta name="referrer" content="no-referrer">
+<title>Fréquence · Mon archive Twitter</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='7' width='32' height='32' fill='%231c252a'/%3E%3Ccircle cx='10' cy='12' r='4' fill='%23ff7848'/%3E%3Ccircle cx='22' cy='10' r='6' fill='%23ff7848'/%3E%3Ccircle cx='10' cy='23' r='2' fill='%23ff7848'/%3E%3Ccircle cx='22' cy='23' r='4' fill='%23ff7848'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<noscript>Active JavaScript pour ouvrir Fréquence. Enable JavaScript to run Fréquence. 请启用 JavaScript。</noscript>
+<header><div class="wrap row">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="12" r="5"/><circle cx="7" cy="27" r="3"/><circle cx="25" cy="27" r="5"/></g><circle cx="25" cy="10" r="8" fill="#ed5523"/></svg>Fréquence</div>
+<span class="brandnote">Archive Twitter</span><div class="grow"></div>
+<span class="secure"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg><span id="localText">Calcul local</span></span>
+<select id="language" aria-label="Langue / Language / 语言"><option value="fr">Français</option><option value="en">English</option><option value="zh">简体中文</option></select>
+<button id="how" class="plain">Méthode</button>
+<button id="change" class="bordered" hidden>Changer d’archive</button>
+</div></header>
+<main class="wrap">
+<section id="home">
+<div class="intro">
+<div class="lead">
+<div class="over"><i></i><span id="eyebrow">Ton historique Twitter</span></div>
+<h1>À quelle heure<br>tweetes-tu<span> ?</span></h1>
+<p>Explore tes habitudes minute par minute et retrouve les tweets qui ont marqué tes journées record.</p>
+<div class="drop" id="drop">
+<div class="row"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 19V5Q3 3 5 3H9L12 6H19Q21 6 21 8V19Q21 21 19 21H5Q3 21 3 19Z"/><path d="M12 17V10M8.5 13.5L12 10L15.5 13.5"/></svg><strong>Dépose ton archive ici</strong></div>
+<p class="muted">Dossier <code>data</code>, archive ZIP ou fichiers <code>tweets*.js</code></p>
+<div class="row wrapline"><button class="primary" data-act="folder">Choisir le dossier</button><button class="bordered" data-act="files">Ouvrir des fichiers</button></div>
+</div>
+<button id="demo" class="textlink">Explorer avec des données fictives <span>↗</span></button>
+</div>
+<figure><div id="clock"></div><figcaption>Illustration · Un point par minute de la journée</figcaption></figure>
+</div>
+<div class="homefoot"><span>Les calculs restent dans cet onglet. Seuls les fichiers de tweets sont analysés.</span><button class="plain" data-act="help">Où sont mes tweets ?</button></div>
+</section>
+<section id="app" hidden>
+<div id="demoBar" class="notice" hidden><span id="demoText">Cette démo utilise des tweets fictifs.</span><button class="plain" data-act="folder">Charger mes tweets ↗</button></div>
+<div id="warnBar" class="notice" hidden></div>
+<div class="row introline wrapline"><div><div class="over" id="label"></div><h1 id="total"></h1></div><div class="grow"></div><div class="row wrapline"><button class="bordered" data-act="audit" id="audit">Import</button><button id="export" class="primary">Exporter ↓</button></div></div>
+<div class="filters">
+<label class="query"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input autocomplete="off" spellcheck="false" id="query" type="search" aria-label="Rechercher dans les tweets" placeholder="Mot, hashtag, @compte…"></label>
+<select id="type" aria-label="Type de publication"><option value="all">Tous les tweets</option><option value="author">Écrits par moi</option><option value="post">Hors réponses et RT</option><option value="reply">Réponses</option><option value="rt">Retweets effectués</option><option value="media">Écrits avec média</option><option value="link">Écrits avec lien</option></select>
+<select id="year" aria-label="Année"></select>
+<button class="bordered" id="period">Dates</button>
+<select id="zone" aria-label="Fuseau horaire"><option value="Europe/Paris">Paris</option><option value="UTC">UTC</option></select>
+<button id="clear" class="plain" title="Effacer les filtres">Effacer</button>
+</div>
+<nav id="tabs"></nav>
+<div id="content"></div>
+<div class="homefoot"><span id="footnote"></span><button class="plain" data-act="how">Comprendre les calculs</button></div>
+</section>
+</main>
+<input type="file" id="folder" multiple webkitdirectory hidden><input type="file" id="files" multiple accept=".js,.json,.zip" hidden>
+<dialog id="modal"><div class="row dhead"><h2 id="dtitle"></h2><button id="close" class="close" aria-label="Fermer">×</button></div><div id="dbody"></div></dialog>
+<dialog id="loading"><div class="spinner"></div><h2 id="progress">Lecture de l’archive…</h2><p class="muted">Tes fichiers restent sur cet appareil.</p><button class="bordered" id="cancel">Annuler</button></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+/*METRICS*/
+/*IMPORT*/
+/*UI*/
+</script>
+</body></html>
